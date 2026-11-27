@@ -1,11 +1,11 @@
-RNA structure prediction
-########################
+RNA secondary structure prediction
+##################################
 :slug: rna-structure-prediction
-:title: RNA structure prediction with ViennaRNA: tutorials and background | Michael T. Wolfinger
-:summary: The tutorials on this site on RNA secondary structure prediction with the ViennaRNA Package, in reading order: reading RNAfold output, folding with SHAPE and chemical probing data, what deep learning predictors learn, and the background papers.
-:description: Tutorials on RNA secondary structure prediction with ViennaRNA in reading order: RNAfold output, SHAPE and probing data, deep learning predictors, glossary.
+:title: RNA secondary structure prediction: what it computes and when to trust it | Michael T. Wolfinger
+:summary: What a secondary structure prediction with the ViennaRNA Package actually computes, why the single structure the programs print by default is one member of an ensemble and often a small one, what experimental probing data change and what they do not, and where the method stops being the right tool. With the tutorials on this site in reading order.
+:description: What RNA secondary structure prediction computes, what the ensemble adds to a single structure, what probing data change, and where the method stops.
 :hero_eyebrow: Guides
-:hero_title: RNA structure prediction with ViennaRNA
+:hero_title: RNA secondary structure prediction
 :date: 2026-10-31
 :modified: 2026-10-31
 
@@ -15,13 +15,115 @@ RNA structure prediction
 .. role:: link-flat-strong(link)
   :class: m-flat m-text m-strong
 
-This page collects the posts on this site that explain how to predict the secondary
-structure of an RNA with the :link-flat:`ViennaRNA Package <https://www.tbi.univie.ac.at/RNA/>`
-and how far such a prediction can be trusted, in the order in which I would read them.
-They are written for researchers who use structure predictions in their own work, i.e.
-for experimentalists and computational biologists alike. Each tutorial works through
-a complete example with all commands included, so that the results can be reproduced on
-any computer with ViennaRNA installed.
+Whenever it comes to RNA secondary structure prediction, the practical question is
+seldom which program to run. It is what the output means once it is there, and how much
+of a downstream decision it can be asked to carry. A prediction is cheap to produce and
+easy to over-read, which is where most of the trouble starts.
+
+This page sets out what a secondary structure prediction computes, what the ensemble adds
+to the single structure that the programs print by default, what experimental probing data
+change, and where the method stops being the right tool. The tutorials that work each of
+these through with complete commands are listed further down, together with the papers to
+cite. Everything here uses the
+:link-flat:`ViennaRNA Package <https://www.tbi.univie.ac.at/RNA/>`, of which I am a
+co-developer.
+
+What a prediction computes
+==========================
+
+Energy directed folding, as implemented in ``RNAfold`` and the other programs of the
+package, computes the structure of lowest free energy under the
+:link-flat:`nearest neighbour model <{filename}/glossary.rst#nearest-neighbor-model>`. That
+model is a table of free energies for small structural motifs, i.e. base pair stacks,
+hairpin loops, interior loops and multi loops, measured in UV melting experiments. Under
+the simplifying assumptions that make the dynamic programming possible, in particular the
+exclusion of :link-flat:`pseudoknots <{filename}/glossary.rst#pseudoknot>` and base
+triples, the structure of lowest energy can be computed exactly in cubic time.
+
+On RNAs whose structure is known, this reproduces about two thirds of the base pairs on
+average. The figure has moved very little across successive revisions of the energy
+parameters, which says that the limiting factor is the model itself rather than the
+precision of the melting experiments. A prediction is therefore a hypothesis of a
+particular kind, i.e. the best structure under assumptions that are known to be
+incomplete.
+
+Why a single structure is not the answer
+========================================
+
+The algorithms that produce the minimum free energy structure also produce the
+:link-flat:`partition function <{filename}/glossary.rst#partition-function>`, and from it
+the probability of every base pair at equilibrium. This matters because the
+:link-flat:`MFE structure <{filename}/glossary.rst#mfe>` is one member of an ensemble that
+is usually very large, and its share of that ensemble is usually small.
+
+An example shows the size of the effect. For the first 400 nucleotides of a real viral
+genome, the MFE structure has a probability of 0.015 percent in its own ensemble, while
+the five stem loops that probing experiments established in that region are all present
+in it. Both statements hold at once. The structure is right about the parts that have been
+measured and is, taken as a whole, one arrangement among millions.
+
+Three outputs make the ensemble readable without looking at all of it. The pair
+probabilities say which helices are well supported and which are one option among many.
+The centroid structure is the one closest to the ensemble as a whole. The structure of
+maximum expected accuracy maximises the expected number of correct pairs. Where the three
+agree, the prediction is as good as the method gets, and where they disagree the
+disagreement is itself the result.
+
+What probing data change
+========================
+
+Chemical probing measures, for every nucleotide, how accessible it was in solution.
+SHAPE, DMS and related experiments produce a reactivity per position, and ViennaRNA folds
+those reactivities in as :link-flat:`soft constraints <{filename}/glossary.rst#soft-constraints>`,
+i.e. as pseudo energies added to the model rather than as pairs forced open or shut. Three conversions are implemented, after
+Deigan, Zarringhalam and Washietl, and they differ in what they assume about the relation
+between reactivity and pairing.
+
+The effect is more interesting than it first appears. Probing data often leave the MFE
+structure unchanged while altering the ensemble underneath it considerably, e.g. by
+raising the frequency of the MFE structure from a few percent to a half. The structure
+one reports is the same and the confidence one is entitled to is not. Data that
+contradict the model behave differently again, and seeing which of the two happened
+requires looking at the ensemble rather than at the structure.
+
+Where the method stops
+======================
+
+A sequence that belongs to a known family should be assigned to it with a covariance
+model and folded onto the consensus structure, because a curated alignment carries
+evidence that no single-sequence method has. Prediction from sequence is for the cases
+where that fails.
+
+Pseudoknots, base triples and the tertiary contacts that hold a folded RNA in its shape
+lie outside the model entirely. Where those decide the fold, a secondary structure
+prediction is the starting point of the analysis rather than its result. Long sequences
+need a different question as well, since the probability of a pair between positions
+thousands of nucleotides apart is not something a genome-scale fold estimates reliably,
+and ``RNAplfold`` with a bounded span is the honest tool for local accessibility.
+
+Deep learning predictors are a separate case. They report higher accuracies than energy
+directed folding on the standard benchmarks and the comparison does not survive a split
+that withholds whole families from training, because what such a network has learned is
+largely which structures are in the databases. What this means for a new sequence is set
+out in
+:link-flat:`AI for RNA structure prediction <{filename}/blog/2026-10-28-deep-learning-rna-secondary-structure-prediction.rst>`.
+
+Deciding whether a prediction can be acted on
+=============================================
+
+Four questions settle most cases, and all four are answered by output the programs
+already produce.
+
+Does the sequence belong to a known family, in which case the alignment is the better
+evidence. How much of the ensemble does the reported structure actually occupy, which the
+MFE frequency states directly. Do the pair probabilities support the specific helix the
+decision depends on, rather than the structure in general. Do the centroid and the MEA
+structure agree with the MFE structure in that region.
+
+A prediction that passes all four is a reasonable basis for an experiment. One that fails
+any of them is still useful, as a statement about which parts of the molecule are
+determined and which are not. The failure mode worth avoiding is reading the single
+printed structure as though the other three answers had been checked.
 
 Tutorials
 =========
@@ -30,8 +132,8 @@ Tutorials
    What RNAfold writes to the terminal and to its output files, i.e. the minimum free
    energy (MFE) structure, the pair probabilities and the dot plot, the centroid and
    MEA structures, and the suboptimal structures from RNAsubopt. The example is yeast
-   tRNA-Phe, and the question throughout is how to tell whether the MFE structure is a
-   robust prediction or one of many that the sequence could form.
+   tRNA-Phe, and the question throughout is how to tell whether the MFE structure is
+   well supported or one of many that the sequence could form.
 2. :link-flat-strong:`SHAPE and chemical probing tutorial: folding with reactivities in RNAfold <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>`.
    How SHAPE reactivities go into RNAfold, the input format, what the three methods in
    ViennaRNA (Deigan, Zarringhalam and Washietl) do with the data, and what probing data
@@ -53,8 +155,7 @@ Before the tutorials
   taken to say, what each costs in months and experiments, and the one thing that prevents
   each. The MFE structure of the first 400 nucleotides of a real viral genome has a
   probability of 0.015 percent in its own ensemble. The five stem-loops that probing
-  experiments established are all in it. The gap between those two statements is the
-  whole argument.
+  experiments established are all in it.
 
 The package itself
 ==================
