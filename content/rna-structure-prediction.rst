@@ -205,31 +205,10 @@ For the package as a whole the reference is the paper that describes version 2.0
     Christoph Flamm, Peter F. Stadler, Ivo L. Hofacker
   | *Algorithms Mol. Biol.* 6:26 (2011) | :doi:`doi:10.1186/1748-7188-6-26 <https://doi.org/10.1186/1748-7188-6-26>`
 
-That paper covers the package, not each program in it. Most programs carry their own
-reference in addition, e.g. ``RNAsubopt`` goes back to Wuchty et al. (1999), ``RNAplfold``
-to Bernhart et al. (2006) and ``RNAalifold`` to Bernhart et al. (2008). The man page of
-every program lists the references for that program, which is the authoritative source
-and is kept current with the release.
-
-Features that the package gained after 2.0 are a third case, and a paper that uses one of
-them should cite it as well. For folding with probing data as soft constraints, which is
-what the SHAPE tutorial above does, that is
-:link-flat:`Predicting RNA secondary structures from sequence and probing data <{filename}/blog/2016-07-01-Predicting_RNA_Structures_from_Sequence_and_Probing_Data.rst>`
-(Lorenz et al., *Methods* 103:86–98, 2016, :doi:`doi:10.1016/j.ymeth.2016.04.004 <https://doi.org/10.1016/j.ymeth.2016.04.004>`),
-which introduces the three conversion methods and their parameters. The comparison of
-those methods on RNAs with known structures is
-:link-flat:`SHAPE directed RNA folding <{filename}/blog/2015-09-02-SHAPE-directed-RNA-folding.rst>`
-(Lorenz et al., *Bioinformatics* 32:145–47, 2016, :doi:`doi:10.1093/bioinformatics/btv523 <https://doi.org/10.1093/bioinformatics/btv523>`).
-For folding during transcription with a ligand present, the reference is
-:link-flat:`Efficient computation of cotranscriptional RNA-ligand interaction dynamics <{filename}/blog/2018-07-01-Efficient_Computation_of_Cotranscriptional_RNA-Ligand_Interaction_Dynamics.rst>`
-(Wolfinger et al., *Methods* 143:70–76, 2018, :doi:`doi:10.1016/j.ymeth.2018.04.036 <https://doi.org/10.1016/j.ymeth.2018.04.036>`).
-
-The energy parameters are a separate citation again, since a prediction depends on them
-as much as on the program. ViennaRNA 2.x takes its defaults from Mathews et al.
-(*Proc. Natl. Acad. Sci. USA* 101:7287–7292, 2004) together with the nearest neighbour
-database of Turner and Mathews (*Nucleic Acids Res.* 38:280–282, 2009), and these are
-what the field usually calls the Turner 2004 parameters. A paper that compares
-predictions across parameter sets should say which set was used.
+Still, most programs of the package have their
+own reference in addition, as do the energy parameters and the features added since 2.0,
+and the man page of every program lists them, e.g. ``man RNAsubopt``, which is the
+authoritative source and is kept current with each release.
 
 Reference
 =========
@@ -241,16 +220,6 @@ tutorials, e.g. :link-flat:`MFE <{filename}/glossary.rst#mfe>`,
 :link-flat:`soft constraints <{filename}/glossary.rst#soft-constraints>`. Every entry has
 its own address and can be linked directly.
 
-Questions and further tutorials
-===============================
-
-Each tutorial ends with a short form for questions that the text left open, and those
-questions decide what gets written next. Further tutorials are in preparation on reading
-dot plots and dot-bracket strings, on accessibility with RNAplfold, on consensus
-structures from alignments with RNAalifold, and on comparing predicted structures. A
-series of hands-on :link-flat:`ViennaRNA training modules and workshops <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
-is planned for 2027.
-
 Related topics
 ==============
 
@@ -258,7 +227,9 @@ Two further pages collect the research on this site by subject rather than by pa
 :link-flat-strong:`Structured RNAs in flavivirus genomes <{filename}/flavivirus-rna-structures.rst>`
 on exoribonuclease-resistant RNAs and the other elements of viral untranslated regions,
 and :link-flat-strong:`RNA folding kinetics and energy landscapes <{filename}/rna-folding-kinetics.rst>`
-on what happens before a molecule reaches its final structure.
+on what happens before a molecule reaches its final structure. The
+:link-flat-strong:`ViennaRNA training modules and workshops <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
+post sets out the sessions planned for 2027.
 
 If you have questions about RNA structure prediction, or about working together,
 :link-flat-strong:`write to me <{filename}/contact.rst#write>`.
