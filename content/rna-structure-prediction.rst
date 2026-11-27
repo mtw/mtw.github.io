@@ -198,17 +198,22 @@ Background
 Which ViennaRNA paper to cite
 =============================
 
-For the package itself, i.e. for ``RNAfold``, ``RNAsubopt``, ``RNAplfold`` and the other
-programs, the reference is the paper that describes version 2.0:
+For the package as a whole the reference is the paper that describes version 2.0:
 
   | :link-flat-strong:`ViennaRNA Package 2.0 <https://doi.org/10.1186/1748-7188-6-26>`
   | Ronny Lorenz, Stephan H. Bernhart, Christian Höner zu Siederdissen, Hakim Tafer,
     Christoph Flamm, Peter F. Stadler, Ivo L. Hofacker
   | *Algorithms Mol. Biol.* 6:26 (2011) | :doi:`doi:10.1186/1748-7188-6-26 <https://doi.org/10.1186/1748-7188-6-26>`
 
-Three later papers describe features that the package gained afterwards, and a paper that
-uses one of those features should cite it in addition. For folding with probing data as
-soft constraints, which is what the SHAPE tutorial above does, that is
+That paper covers the package, not each program in it. Most programs carry their own
+reference in addition, e.g. ``RNAsubopt`` goes back to Wuchty et al. (1999), ``RNAplfold``
+to Bernhart et al. (2006) and ``RNAalifold`` to Bernhart et al. (2008). The man page of
+every program lists the references for that program, which is the authoritative source
+and is kept current with the release.
+
+Features that the package gained after 2.0 are a third case, and a paper that uses one of
+them should cite it as well. For folding with probing data as soft constraints, which is
+what the SHAPE tutorial above does, that is
 :link-flat:`Predicting RNA secondary structures from sequence and probing data <{filename}/blog/2016-07-01-Predicting_RNA_Structures_from_Sequence_and_Probing_Data.rst>`
 (Lorenz et al., *Methods* 103:86–98, 2016, :doi:`doi:10.1016/j.ymeth.2016.04.004 <https://doi.org/10.1016/j.ymeth.2016.04.004>`),
 which introduces the three conversion methods and their parameters. The comparison of
@@ -219,9 +224,12 @@ For folding during transcription with a ligand present, the reference is
 :link-flat:`Efficient computation of cotranscriptional RNA-ligand interaction dynamics <{filename}/blog/2018-07-01-Efficient_Computation_of_Cotranscriptional_RNA-Ligand_Interaction_Dynamics.rst>`
 (Wolfinger et al., *Methods* 143:70–76, 2018, :doi:`doi:10.1016/j.ymeth.2018.04.036 <https://doi.org/10.1016/j.ymeth.2018.04.036>`).
 
-The energy parameters are a separate citation, since a prediction depends on them as much
-as on the program. ViennaRNA 2.x uses the Turner 2004 parameters by default, and a paper
-that compares predictions across parameter sets should say which set was used.
+The energy parameters are a separate citation again, since a prediction depends on them
+as much as on the program. ViennaRNA 2.x takes its defaults from Mathews et al.
+(*Proc. Natl. Acad. Sci. USA* 101:7287–7292, 2004) together with the nearest neighbour
+database of Turner and Mathews (*Nucleic Acids Res.* 38:280–282, 2009), and these are
+what the field usually calls the Turner 2004 parameters. A paper that compares
+predictions across parameter sets should say which set was used.
 
 Reference
 =========
