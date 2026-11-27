@@ -16,7 +16,7 @@ Deep learning for RNA secondary structure prediction
 
 Whenever it comes to predicting RNA secondary structure from sequence, the question
 nowadays is whether one should still use a thermodynamic folding program or rather one
-of the neural networks that have been published for this task since about 2019. The
+of the AI models that have been published for this task since about 2019. These
 networks report higher accuracies than
 :link-flat:`RNAfold <https://viennarna.readthedocs.io/latest/usage/man/RNAfold.html>` or
 :link-flat:`RNAstructure <https://rna.urmc.rochester.edu/RNAstructure.html>` on the standard
@@ -24,8 +24,33 @@ benchmarks, and the comparison looks settled at first glance. In this post I exp
 what these predictors compute, why the benchmark numbers say less than they seem to,
 what we found when we tested such networks on synthetic data with known properties
 (:link-flat:`Flamm et al. 2022 <{filename}/blog/2021-12-16-Caveats-to-deep-learning-approaches-to-RNA-secondary-structure-prediction.rst>`),
-and what has happened in the field since then. The practical conclusion is given at the
-end.
+and what has happened in the field since then.
+
+The practical answer comes first, in `The short answer`_ below, with the reasoning at the
+foot of the page. A curated alignment beats every predictor where one exists, and the
+thermodynamic ensemble remains the reference point for everything else. An AI model is
+useful as a second opinion on unfamiliar sequences, once its output has been checked.
+
+The short answer
+----------------
+
+An RNA that belongs to a known family should be assigned to it with Infernal and folded
+onto the consensus structure. No predictor beats a curated alignment.
+
+Where no family assignment is possible, the thermodynamic ensemble is the reference point.
+Its errors are understood and it does not depend on what happened to be in a database. It
+reports base pair probabilities that state which parts of the prediction are supported and
+which are not.
+
+An AI predictor is worth running as a second opinion, on sequences that resemble what it
+was trained on, and its output should be checked before it is believed. The number of
+predicted pairs should be plausible for the length, no nucleotide should carry two
+partners, and a predicted pseudoknot should survive a check against the thermodynamics of
+the two helices involved.
+
+Why each of these holds is set out in `Consequences for practice`_ at the foot of the page.
+The sections in between explain why the published benchmark numbers point the other way and
+why they say less than they appear to.
 
 The classical approach and its limits
 -------------------------------------
@@ -51,10 +76,10 @@ the dynamic programming possible are what costs accuracy. This is the opening fo
 machine learning, since a model that does not have to be a sum of loop energies is free
 to learn whatever regularities the known structures contain.
 
-What the networks compute
--------------------------
+What AI models compute
+----------------------
 
-The published deep learning predictors (SPOT-RNA, MXfold2, UFold and others) take a
+The published AI predictors (SPOT-RNA, MXfold2, UFold and others) take a
 sequence of length *n* and predict an *n* × *n* matrix in which the entry in row *i* and
 column *j* indicates whether nucleotides *i* and *j* form a base pair. Convolutional
 networks, residual blocks and in some cases recurrent layers operate on this matrix,
@@ -203,7 +228,7 @@ Several things follow for anyone who has to decide what to run on a new sequence
 An RNA that belongs to a known family should be assigned to it with Infernal and folded
 onto the consensus structure, as there is no better predictor than a curated alignment.
 Prediction from sequence is for the remaining cases, and these are by definition the
-cases on which networks trained on bpRNA have not been tested in a meaningful way.
+cases on which AI models trained on bpRNA have not been tested in a meaningful way.
 
 For such sequences, the thermodynamic ensemble is still the reference point. Its errors
 are understood, it does not depend on what happened to be in a database. It produces
@@ -217,13 +242,13 @@ and the :link-flat:`SHAPE tutorial <{filename}/blog/2026-10-19-shape-probing-dat
 which addresses the limits of the energy model with a measurement rather than with a
 prior learned from other RNAs.
 
-When a network is used, its output should be checked for structural validity before
+When an AI predictor is used, its output should be checked for structural validity before
 anything else, i.e. whether the number of pairs is plausible for the length, whether
 nucleotides have more than one partner, and whether predicted pseudoknots survive a
 sanity check against the thermodynamics of the two helices involved. These are cheap
 checks and they catch exactly the artifacts that the synthetic data test revealed.
 
-When a paper about a network is read, the first thing to look for is the split, since a
+When a paper about an AI predictor is read, the first thing to look for is the split, since a
 test set that shares families with the training set measures recognition of known
 structures, which is a legitimate task but a different one. Accuracy on families withheld
 entirely from training, or on structures determined after the training set was
