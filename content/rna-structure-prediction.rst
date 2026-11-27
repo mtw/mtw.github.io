@@ -136,6 +136,11 @@ printed structure as though the other three answers had been checked.
 Tutorials
 =========
 
+These are written for researchers who use structure predictions in their own work, i.e. for
+experimentalists and computational biologists alike. Each works through a complete example
+with all commands included, so that the results can be reproduced on any computer with
+ViennaRNA installed.
+
 1. :link-flat-strong:`RNAfold tutorial: MFE, pair probabilities and ensemble output <{filename}/blog/2026-10-28-rnafold-in-practice.rst>`.
    What RNAfold writes to the terminal and to its output files, i.e. the minimum free
    energy (MFE) structure, the pair probabilities and the dot plot, the centroid and
@@ -231,5 +236,5 @@ on what happens before a molecule reaches its final structure. The
 :link-flat-strong:`ViennaRNA training modules and workshops <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
 post sets out the sessions planned for 2027.
 
-If you have questions about RNA structure prediction, or about working together,
-:link-flat-strong:`write to me <{filename}/contact.rst#write>`.
+Questions about RNA structure prediction, or about working together?
+:link-flat-strong:`Write to me <{filename}/contact.rst#write>`.
