@@ -89,10 +89,18 @@ requires looking at the ensemble rather than at the structure.
 Where the method stops
 ======================
 
-A sequence that belongs to a known family should be assigned to it with a covariance
-model and folded onto the consensus structure, because a curated alignment carries
-evidence that no single-sequence method has. Prediction from sequence is for the cases
-where that fails.
+A sequence whose family has a conserved secondary structure should be assigned to that
+family with a covariance model, e.g. with Infernal against Rfam, and folded onto the
+consensus structure, because a curated alignment carries evidence that no single-sequence
+method has. This route is open for the classes that Rfam collects, i.e. riboswitches,
+ribozymes, small nuclear and nucleolar RNAs, and the structured elements of viral
+untranslated regions.
+
+Coding RNA is the other case. An mRNA is not a member of an Rfam family, and outside the
+conserved regulatory elements its local structure is not conserved across homologues in
+the way a riboswitch is, so there is no consensus structure to fold onto. For those
+sequences, prediction from the single sequence is the only route available, which is one
+reason why the questions that arise in mRNA design are harder than they look.
 
 Pseudoknots, base triples and the tertiary contacts that hold a folded RNA in its shape
 lie outside the model entirely. Where those decide the fold, a secondary structure
@@ -114,8 +122,8 @@ Deciding whether a prediction can be acted on
 Four questions settle most cases, and all four are answered by output the programs
 already produce.
 
-Does the sequence belong to a known family, in which case the alignment is the better
-evidence. How much of the ensemble does the reported structure actually occupy, which the
+Does the sequence belong to a family with a conserved structure, in which case the
+alignment is the better evidence. How much of the ensemble does the reported structure actually occupy, which the
 MFE frequency states directly. Do the pair probabilities support the specific helix the
 decision depends on, rather than the structure in general. Do the centroid and the MEA
 structure agree with the MFE structure in that region.
