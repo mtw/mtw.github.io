@@ -1,5 +1,5 @@
-RNAfold tutorial: MFE, pair probabilities and ensemble output
-#############################################################
+RNAfold tutorial: what the output means and when it misleads
+############################################################
 
 :date: 2026-10-28
 :tags: ViennaRNA; tools
@@ -8,9 +8,9 @@ RNAfold tutorial: MFE, pair probabilities and ensemble output
 :bridge: rna
 :slug: rnafold-in-practice
 :feedback: guide
-:title: RNAfold tutorial: MFE, pair probabilities and ensemble output
+:title: RNAfold tutorial: what the output means and when it misleads
 :summary: How to read the output of RNAfold in the ViennaRNA Package, i.e. the minimum free energy structure, the pair probabilities, the centroid and MEA structures, the suboptimal structures from RNAsubopt, and how to tell whether an MFE structure is a robust prediction or one of many that the sequence could form. Worked example with yeast tRNA-Phe, all commands included.
-:description: How to read RNAfold output in ViennaRNA: minimum free energy structure, pair probabilities, centroid and MEA structures, and when the MFE structure misleads.
+:description: How to read RNAfold output in ViennaRNA and tell when the MFE structure misleads, i.e. pair probabilities, centroid and MEA structures, with a worked example.
 :social_image: {static}/static/og-rnafold-in-practice-1200x630.png
 
 .. role:: link-flat(link)
