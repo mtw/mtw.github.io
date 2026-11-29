@@ -200,17 +200,25 @@ since become the expected standard in the field, which is the main thing the cav
 papers achieved.
 
 The family-level split has meanwhile been questioned from the other side. Bugnon and
-colleagues (bioRxiv 2026.06.28.735057) make the point that a network can be retrained
-with a family withheld, whereas the measured energy parameters cannot be unmeasured. The
-hairpins, loops and tetraloops whose free energies were determined experimentally occur
-in the held-out family too, so a family-level split leaves the thermodynamic methods with
-knowledge that the networks have been denied. Their clearest example is tmRNA, where the
-canonical pairs in the test partition span 250 to 400 nucleotides while the training
-families hold almost nothing in that range, i.e. the pattern to be learned is absent from
-the data the model is given. They report that random splits and family splits distort the
-comparison in opposite directions, and propose grouping sequences by test-to-train
-similarity instead, under which the two classes of method end up much closer together
-than either split suggests.
+colleagues (bioRxiv 2026.06.28.735057) observe that withholding a family can leave
+structural patterns in the test partition that occur nowhere in the training data. Their
+example is tmRNA, whose canonical pairs span 250 to 400 nucleotides while the remaining
+families hold almost nothing in that range. They read this as a defect of the evaluation,
+since a model cannot learn what it was never shown, and they propose splitting by
+test-to-train similarity instead.
+
+The observation is correct and the reading is the wrong way round. Nothing about a
+300-nucleotide helix is physically special, a stack is a stack whatever the distance
+between the partners, and the nearest neighbor parameters are measured on small motifs in
+melting experiments rather than fitted to families. RNAfold therefore folds those
+long-range helices without having seen tmRNA, whereas a network that fails on them has
+learned the connection distances of its training set rather than the rules of folding.
+That is the same phenomenon as the quadratic growth of predicted pairs described above,
+i.e. local statistics learned in place of a global constraint. It is the result the
+benchmark exists to produce rather than an unfairness in it. Their own similarity analysis
+makes the point better than their argument does, since the classical methods hold an F1
+near 0.5 at every level of test-to-train similarity while the deep learning methods
+improve as the test set comes to resemble the training set.
 
 The data situation has started to change with the Ribonanza project (He et al., bioRxiv
 2024), which collected chemical mapping data for about two million designed and natural RNA
