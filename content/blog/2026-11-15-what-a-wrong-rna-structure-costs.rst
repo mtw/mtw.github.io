@@ -21,8 +21,8 @@ What a wrong RNA structure costs
 
 Computing a secondary structure is the cheapest step in RNA biology. What is done with
 the result is among the most consequential. ``RNAfold`` on a few hundred nucleotides
-finishes in well under a second on a laptop, and the output looks finished too: one line
-of brackets, one energy. Nothing about it says that this is the most probable of many
+finishes in well under a second on a laptop. The output looks just as finished, one line
+of brackets and one energy. Nothing about it says that this is the most probable of many
 structures the molecule adopts, not the structure it has.
 
 The money is spent afterwards, when the line of brackets becomes a mutant series, a
@@ -86,7 +86,7 @@ There are 104 structures within 1 kcal/mol of it, 1,641 within 2 and more than 1
 within 3. The ensemble diversity, i.e. the expected number of base pairs by which two
 structures drawn from the population differ, is 35.
 
-This does not mean the prediction is bad, and the literature lets us check. Probing and
+This does not mean the prediction is bad. The literature on this region lets us check. Probing and
 conservation studies agree on five stem-loops in this region, SL1 to SL5, with SL5
 spanning positions 150 to 294 and ending with a three-way junction (Rangan et al. 2020,
 Manfredonia et al. 2020, Huston et al. 2021). They sit one after the other on an otherwise

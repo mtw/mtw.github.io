@@ -148,8 +148,8 @@ handed to the program. Where the ends cannot be avoided, LocalFold from the pape
 built to remove the effect.
 
 The same reasoning applies to a transcript. An mRNA cut at its annotated transcription
-start site has a real end, and the border is biology. An mRNA fragment cut at an arbitrary
-coordinate has an artificial end, and the border is an artefact.
+start site has a real end, so its border effects are biology. A fragment cut at an
+arbitrary coordinate has an artificial end, so there the border effects are an artefact.
 
 What the window changes
 -----------------------
@@ -189,7 +189,7 @@ With the parameters fixed, the file answers directly where a ten-mer could bind.
 Eleven orders of magnitude between the best and the worst site inside one 428-nucleotide
 region. The closed end is where the stable structures of the UTR sit. A reagent aimed
 there has to pay for opening them, while one aimed at 10,624 does not. The ranking is what this
-program is for: it puts the sites a sequence allows in order of preference, which is what
+program is for. It puts the sites a sequence allows in order of preference, which is what
 a design decision needs.
 
 Opening energies

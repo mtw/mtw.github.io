@@ -20,28 +20,31 @@ SHAPE and chemical probing data in RNA structure prediction
 
    :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · SHAPE and chemical probing data (this post) · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · :link-flat:`ViennaRNA 2.8.0 release note <{filename}/blog/2026-11-12-viennarna-2-8-0.rst>`
 
-Chemical probing experiments such as SHAPE give you one reactivity number per nucleotide, and the
+Chemical probing experiments such as SHAPE give one reactivity number per nucleotide, and the
 question I get asked most often is how these numbers go into RNAfold, and what
 they actually do to a prediction. This post is a hands-on answer, using yeast tRNA-Phe as
-an example. I go through the three approaches to fold with probing data in ViennaRNA, and all commands below were run with ViennaRNA 2.7.2.
+an example. I go through the three approaches to fold with probing data in ViennaRNA. All commands below were run with ViennaRNA 2.7.2.
 
 What SHAPE measures
 -------------------
 
 SHAPE (selective 2'-hydroxyl acylation analyzed by primer extension) uses a reagent that
 modifies the 2'-OH of flexible nucleotides. Nucleotides in a helix are modified rarely, whereas
-nucleotides in loops, bulges and unstructured regions are modified more often. Reverse transcription
+nucleotides in loops, bulges and unstructured regions are modified more frequently. Reverse transcription
 stops at the modified positions, and counting the stops gives a reactivity for every
 nucleotide, usually normalized such that most values fall between 0 and about 2.
 
 Two things about these numbers matter for what follows. The first is that a reactivity is
 not a pairing state, i.e. a low value means the nucleotide is constrained somehow, not
-that it pairs with a particular partner. Conversely, a high value means flexible, which is true for unpaired bases but also for bases
+that it pairs with a particular partner. Conversely, a high value indicates nucleotide
+flexibility, which is true for unpaired bases but also for bases
 in weak or dynamic pairs and at helix ends. The values are also noisy, on a scale that
-depends on the experiment. For these reasons ViennaRNA does not use reactivities to fix
-base pairs, but to modify the underlying energy model. Technically, this is achieved through so-called soft constraints, and the three
-methods implemented in :link-flat:`RNAfold <https://viennarna.readthedocs.io/latest/usage/man/RNAfold.html>`
-and the :link-flat:`ViennaRNA Package <https://www.tbi.univie.ac.at/RNA/>` differ in how exactly they do that.
+depends on the experiment. For these reasons ViennaRNA turns the reactivities into pseudo
+energy terms, which leaves every base pair open to the folding algorithm. Technically,
+this is achieved through so-called soft constraints. The three methods implemented in
+:link-flat:`RNAfold <https://viennarna.readthedocs.io/latest/usage/man/RNAfold.html>`
+and the :link-flat:`ViennaRNA Package <https://www.tbi.univie.ac.at/RNA/>` differ
+in how exactly they do that.
 
 The tRNA example
 ----------------
@@ -69,9 +72,9 @@ Put the sequence of yeast tRNA-Phe in a FASTA file ``tRNA.fa``:
 The first line is the MFE cloverleaf structure. The second line gives the ensemble
 free energy, with symbols that code the pair probabilities. The third line gives the centroid
 structure of the ensemble. The last line says that the MFE structure has a
-frequency of only 6% in the Boltzmann ensemble, and an ensemble diversity of 23 is huge
-for a 76 nt RNA. In other words, the energy model considers many alternative structures,
-and this is exactly the situation where probing data are most informative.
+frequency of only 6% in the Boltzmann ensemble, and an ensemble diversity of 23. This
+is huge for a 76 nt RNA, indicating that the energy model considers many alternative structures.
+This is the situation in which probing data are most informative.
 Note that ``-p`` also writes the dot plot ``tRNA-Phe_dp.ps`` with all pair probabilities.
 ``--noPS`` only suppresses the structure drawing. I will use that dot plot further below.
 
@@ -90,11 +93,13 @@ reactivity:
    5 A 0.13
    ...
 
-Positions without data can be omitted, and RNAfold then simply has no information for them.
-Whatever your probing pipeline produces, a few ``sed`` or ``awk`` lines bring it into this form.
+Positions without data can be omitted, in which case RNAfold has no information for them.
+Note that the ViennaRNA tools expect reactivities as shown in the example. Whatever your
+probing pipeline produces, a few ``sed`` or ``awk`` lines bring it into this form.
 
 A word on the data used here: I do not have a SHAPE profile for this particular sequence,
-and this post is about the mechanics, not about a specific experiment. The profile I use
+and this post is about demonstrating general functionality, not about a specific experiment.
+The profile I use
 is therefore synthetic: I took the known cloverleaf and assigned uniformly random
 reactivities between 0.7 and 1.6 to unpaired positions and between 0 and 0.25 to paired
 positions. Real data are noisier, in particular at helix ends. The behavior of the
@@ -114,8 +119,8 @@ Method D (Deigan): pseudo energies for stacked pairs
    (((((((..((((........)))).(((((.......))))).....(((((.......)))))))))))).... (-48.64)
 
 This is the default method, in which each reactivity *r* is converted into a pseudo energy
-ΔG(r) = m · ln(r + 1) + b with m = 1.8 and b = −0.6 kcal/mol (Deigan et al. 2009), and
-this term is added for every nucleotide that is part of a stacked pair. Low reactivities
+ΔG(r) = m · ln(r + 1) + b with m = 1.8 and b = −0.6 kcal/mol (Deigan et al. 2009).
+This term is added for every nucleotide that is part of a stacked pair. Low reactivities
 give a negative contribution, i.e. a bonus for pairing, high reactivities a penalty.
 The folding recursions inside ViennaRNA stay the same, only the energies change.
 
@@ -137,8 +142,9 @@ prediction at all. What they did change becomes visible with the partition funct
 
 Before: MFE frequency 0.06, diversity 23.4, a centroid with three inner base pairs. After: MFE
 frequency 0.50, diversity 0.88, and the centroid is the cloverleaf. In the dot plot, 20 of
-the 21 cloverleaf pairs now have a probability above 0.98, and the one exception is 49-65,
-the closing pair of the T stem next to the multiloop, at 0.97. The data did not move the prediction, they removed the alternatives.
+the 21 cloverleaf pairs now have a probability above 0.98. The base pair of positions 49-65,
+the closing pair of the T stem next to the multiloop, is the exception at 0.97.
+The data did not move the prediction, they removed the alternatives.
 
 Slope and intercept can be changed, e.g. ``--shapeMethod="Dm1.9b-0.7"``, or individually
 (``"Dm1.9"``, ``"Db-0.7"``). A larger slope gives the data more weight relative to the
@@ -171,7 +177,7 @@ narrows the ensemble even more than D.
 Method W (Washietl): a perturbation vector
 ------------------------------------------
 
-The W method works differently, since it does not convert reactivities on the fly but expects a
+The W method works differently. It does not convert reactivities on the fly, but expects a
 *perturbation vector*, a small energy correction per nucleotide, chosen such that the
 predicted unpaired probabilities match the data as well as possible while the energy
 model is changed as little as possible. This vector is computed with
@@ -194,7 +200,7 @@ one. The minimization in ``RNApvmin`` does not end in exactly the same vector on
 runs, so expect the second decimal to differ. In three runs I got −24.44 to −24.55. With
 ``-p`` the MFE frequency is about 0.33 and the diversity between 8 and 9, so W is the
 least invasive of the three methods here. If you pass raw reactivities to ``--shapeMethod=W`` by
-mistake, RNAfold reads them as energies and the result is garbage. The structure then has
+mistake, RNAfold reads them as energies and the result is unusable. The structure then has
 nothing to do with the data, which makes the error easy to spot.
 
 As for the choice between them, D is the default, the fastest and the most widely used. Z and W are useful
@@ -220,9 +226,9 @@ Three small experiments show what probing data do and what they do not do.
    (((((((..((((........)))).(((((.......))))).....(((((.......)))))))))))).... {-22.40 d=4.75}
     frequency of mfe structure in ensemble 0.223517; ensemble diversity 7.95
 
-The MFE structure is unchanged, and so is its energy: the seven probed positions lie in
+The MFE structure is unchanged, and so is its energy, because the seven probed positions lie in
 the anticodon loop, they are unpaired in this structure, and method D adds its term only
-to nucleotides in a stacked pair. The ensemble, however, does change: the MFE
+to nucleotides in a stacked pair. The ensemble, however, does change. The MFE
 frequency rises from 0.06 to 0.22 and the diversity falls from 23.4 to 7.9, because the
 high reactivities penalise every alternative structure that would pair these seven
 positions. Seven measurements that merely confirm what the model already predicted still
@@ -247,7 +253,7 @@ acceptor stem, to 1.2, as if these nucleotides had been found flexible:
 The MFE structure is still the cloverleaf, because a penalty of about 0.8 kcal/mol for every
 stack one of the nucleotides 1–7 takes part in is not enough to break a stem of seven
 pairs, three of them GC. The ensemble, however, has
-changed a lot: the MFE frequency drops from 0.50 to 0.15, the diversity rises from 0.88
+changed a lot. The MFE frequency drops from 0.50 to 0.15, the diversity rises from 0.88
 to 3.0, and the centroid has lost the pair 7-66. In the dot plot the acceptor stem pairs
 now have probabilities of 0.96, 0.97, 0.93, 0.73, 0.64, 0.53 and 0.31 from the outside
 in, down from 0.99 or better, while the three other stems stay at 1.00.
@@ -268,9 +274,9 @@ alternatives the data have pulled up:
    (((((((..((((........)))).((((((....).))))).....(((((.......)))))))))))).... -33.99
 
 A structure with only the three GC pairs of the acceptor stem is 0.34 kcal/mol above the
-optimum, while without the data it is 3.5 kcal/mol above. This is what soft constraints are:
-data and energy model pull in different directions, and the result is a shift in
-probabilities before it is a different structure. If you look at the MFE structure alone
+optimum, while without the data it is 3.5 kcal/mol above. With soft constraints, data and
+energy model pull in different directions, which shifts the probabilities well before it
+changes the structure. If you look at the MFE structure alone
 you miss this completely. A larger slope, ``--shapeMethod="Dm2.6b-0.8"``, removes the
 acceptor stem from the MFE structure altogether. If you want to force positions to be
 unpaired, use hard constraints (``RNAfold -C``), which is a different question.
@@ -321,7 +327,7 @@ the same and so is the calculation. What differs is the interpretation, in three
   input.
 
 In practical terms, in-cell and MaP data are normalized and used like any other
-profile, with somewhat lower signal to noise than a clean in vitro experiment, and the
+profile, with somewhat lower signal to noise than a clean in vitro experiment. The
 pseudo energy parameters of the D method, which were fitted on RT-stop data, are used
 unchanged by most groups.
 

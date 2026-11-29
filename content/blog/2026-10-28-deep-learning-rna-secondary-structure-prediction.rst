@@ -20,7 +20,7 @@ of the AI models that have been published for this task since about 2019. These
 networks report higher accuracies than
 :link-flat:`RNAfold <https://viennarna.readthedocs.io/latest/usage/man/RNAfold.html>` or
 :link-flat:`RNAstructure <https://rna.urmc.rochester.edu/RNAstructure.html>` on the standard
-benchmarks, and the comparison looks settled at first glance. In this post I explain
+benchmarks. At first glance the comparison looks settled. In this post I explain
 what these predictors compute, why the benchmark numbers say less than they seem to,
 what we found when we tested such networks on synthetic data with known properties
 (:link-flat:`Flamm et al. 2022 <{filename}/blog/2021-12-16-Caveats-to-deep-learning-approaches-to-RNA-secondary-structure-prediction.rst>`),
@@ -90,7 +90,7 @@ data instead (CONTRAfold and the work of Andronescu and colleagues), whereas the
 approach drops the model altogether.
 
 The training data for these methods come, with few exceptions, from the same small pool
-of known structures; Szikszai et al. (2022) list the sets in use. The most used
+of known structures. Szikszai et al. (2022) list the sets in use. The most used
 collection, bpRNA, contains more than 100,000 sequences, which
 sounds like a lot. However, 55 % of them are ribosomal RNAs from the Comparative RNA
 Web site, and of the 43 % that come from Rfam, ribosomal RNAs and tRNAs again make up
@@ -106,7 +106,7 @@ training and a test set such that no two sequences are too similar, e.g. by requ
 less than 80 % sequence identity between the sets. For RNA this is not sufficient, as
 structure is conserved far better than sequence, and two tRNAs with 60 % identity still
 fold into the same cloverleaf. A network that has seen a few thousand tRNAs will predict
-the cloverleaf for a tRNA it has never seen, and the benchmark counts this as a correct
+the cloverleaf for a tRNA it has never seen. The benchmark counts this as a correct
 de novo prediction. Rivas had already shown in 2013 that assembling test and training
 sets from structurally distinct RNAs removes most of the advantage of learned over
 measured energy parameters, and the same logic applies to networks.
