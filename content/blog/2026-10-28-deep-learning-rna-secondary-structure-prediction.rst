@@ -2,6 +2,7 @@ Deep learning for RNA secondary structure prediction
 ####################################################
 
 :date: 2026-10-28
+:modified: 2026-11-29
 :tags: AI; ViennaRNA
 :category: background
 :section: essays
@@ -116,10 +117,11 @@ class it has not seen, rather than how it performs within a family. Within-famil
 performance is of little practical interest anyway, since a sequence that belongs to a
 known family should be assigned to that family with a covariance model (Infernal) and
 mapped onto the consensus structure, which is in fact how most structures in bpRNA were
-annotated in the first place. The honest benchmark hence puts whole families into either
+annotated in the first place. The usual answer is hence to put whole families into either
 the training or the test set, never both, e.g. the set of Rfam families added after
 release 12.0 that the MXfold2 and UFold papers used to separate within-family from
-cross-family performance.
+cross-family performance. That answer has a problem of its own, which is discussed
+below.
 
 The test on synthetic data
 --------------------------
@@ -197,6 +199,19 @@ performance equal to or below that of the classical methods. Family-level splits
 since become the expected standard in the field, which is the main thing the caveats
 papers achieved.
 
+The family-level split has meanwhile been questioned from the other side. Bugnon and
+colleagues (bioRxiv 2026.06.28.735057) make the point that a network can be retrained
+with a family withheld, whereas the measured energy parameters cannot be unmeasured. The
+hairpins, loops and tetraloops whose free energies were determined experimentally occur
+in the held-out family too, so a family-level split leaves the thermodynamic methods with
+knowledge that the networks have been denied. Their clearest example is tmRNA, where the
+canonical pairs in the test partition span 250 to 400 nucleotides while the training
+families hold almost nothing in that range, i.e. the pattern to be learned is absent from
+the data the model is given. They report that random splits and family splits distort the
+comparison in opposite directions, and propose grouping sequences by test-to-train
+similarity instead, under which the two classes of method end up much closer together
+than either split suggests.
+
 The data situation has started to change with the Ribonanza project (He et al., bioRxiv
 2024), which collected chemical mapping data for about two million designed and natural RNA
 sequences through Eterna and a Kaggle competition and distilled the best competition
@@ -271,6 +286,9 @@ Further reading
 - Justyna M, Antczak M, Szachniuk M. Machine learning for RNA 2D structure prediction
   benchmarked on experimental data. *Brief Bioinform* 24:bbad153 (2023).
   doi:10.1093/bib/bbad153.
+- Bugnon L, Kulemeyer G, Gerard M, Di Persia L, Stegmayer G, Milone DH. Homology-aware
+  cross-validation strategies for generalization assessment in RNA secondary structure
+  prediction. *bioRxiv* (2026). doi:10.64898/2026.06.28.735057.
 - Rivas E. The four ingredients of single-sequence RNA secondary structure prediction.
   A unifying perspective. *RNA Biol* 10:1185–1196 (2013). doi:10.4161/rna.24971.
 - Fontana W, Konings DAM, Stadler PF, Schuster P. Statistics of RNA secondary structures.
