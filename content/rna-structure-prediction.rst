@@ -67,7 +67,9 @@ probabilities say which helices are well supported and which are one option amon
 The centroid structure is the one closest to the ensemble as a whole. The structure of
 maximum expected accuracy maximises the expected number of correct pairs. Where the three
 agree, the prediction is as good as the method gets, and where they disagree the
-disagreement is itself the result.
+disagreement is itself the result, which
+:link-flat:`MFE, centroid or MEA <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>`
+works through on a worked example.
 
 What probing data change
 ========================

@@ -350,6 +350,9 @@ in preparation for 2027.
 Further reading
 ---------------
 
+- :link-flat:`MFE, centroid or MEA: which RNA structure to believe <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>`,
+  which of the three structures above to report for a given question, and the two numbers
+  that say whether the choice matters.
 - Lorenz R, Bernhart SH, Höner zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker
   IL. ViennaRNA Package 2.0. *Algorithms Mol Biol* 6:26 (2011).
   doi:10.1186/1748-7188-6-26. The reference for the package.
