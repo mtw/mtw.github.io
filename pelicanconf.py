@@ -126,6 +126,12 @@ M_LINKS_FOOTER4 = [('Social', ''),
 
 M_FINE_PRINT = "© %d Michael T. Wolfinger · Vienna, Austria · michael.wolfinger@rnaforecast.com" % datetime.date.today().year
 
+# Legal links: not a footer column but the bottom row, next to the fine print.
+M_LINKS_LEGAL = [('Impressum', '/legal/'),
+                 ('Datenschutz', '/datenschutz/'),
+                 ('Cookie settings', '#cookie-settings'),
+                 ]
+
 STATIC_PATHS = ['static', 'extra/CNAME', 'extra/robots.txt', 'extra/favicon.ico',
                 'extra/llms.txt', 'extra/site.webmanifest', 'extra/legacy']
 EXTRA_PATH_METADATA = {
