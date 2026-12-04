@@ -43,6 +43,31 @@
     function read(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v&&v.t&&Date.now()-v.t<MAX)return v.analytics;}catch(e){}return null;}
     function write(v){try{localStorage.setItem(KEY,JSON.stringify({analytics:v,t:Date.now()}));}catch(e){}}
     function banner(){return document.getElementById('cookie-settings');}
+    {#- Leftovers. Declining stops gtag from loading, but cookies written while an
+        earlier visit was accepted survive on their own expiry, so _ga and _ga_<id>
+        were still in the jar on 4 December 2026 with analytics false. A cookie is
+        only removed when the delete matches the domain and path it was set with,
+        and GA writes on the registrable domain with a leading dot, so every name is
+        expired against each scope it could carry. The registrable domain is taken as
+        the last two labels, which is right for the .com names this site uses and
+        wrong for a multi-part suffix such as .co.uk. -#}
+    function clearGa(){
+      var found=[], parts=document.cookie?document.cookie.split(';'):[];
+      for(var i=0;i<parts.length;i++){
+        var n=parts[i].split('=')[0].replace(/^\s+|\s+$/g,'');
+        if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n.indexOf('_gat')===0)found.push(n);
+      }
+      if(!found.length)return;
+      var h=location.hostname, scopes=['',h,'.'+h], p=h.split('.');
+      if(p.length>2){var r=p.slice(-2).join('.'); scopes.push(r,'.'+r);}
+      for(var j=0;j<found.length;j++)for(var k=0;k<scopes.length;k++)
+        document.cookie=found[j]+'=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT'
+          +(scopes[k]?'; domain='+scopes[k]:'');
+    }
+    {#- ga-disable-<id> is GA's own opt-out flag. It matters when consent is withdrawn
+        in a page view that already loaded gtag: without it the library writes _ga
+        back after the clean-up and the jar is dirty again before any reload. -#}
+    function off(){try{window['ga-disable-'+ID]=true;}catch(e){} clearGa();}
     {#- Reading depth: GA4's own enhanced measurement only reports a scroll at 90%, which
         cannot tell a reader who worked through a tutorial from one who jumped to the end.
         These three events add the quarter marks. They run only inside load(), i.e. only
@@ -74,7 +99,7 @@
     }
     window.mtwConsent={
       accept:function(){write(true); banner().hidden=true; load();},
-      decline:function(){write(false); banner().hidden=true;},
+      decline:function(){write(false); banner().hidden=true; off();},
       open:function(){banner().hidden=false;}
     };
     document.addEventListener('DOMContentLoaded',function(){
@@ -82,10 +107,10 @@
       for(var i=0;i<links.length;i++)links[i].addEventListener('click',function(e){e.preventDefault(); mtwConsent.open();});
       var btns=document.querySelectorAll('[data-consent]');
       for(var j=0;j<btns.length;j++)btns[j].addEventListener('click',function(){mtwConsent[this.getAttribute('data-consent')]();});
-      if(navigator.globalPrivacyControl===true)return;   // GPC counts as a refusal, also over a stored acceptance
+      if(navigator.globalPrivacyControl===true){off();return;}   // GPC counts as a refusal, also over a stored acceptance
       var c=read();
       if(c===true)load();
-      else if(c===null)mtwConsent.open();
+      else{off(); if(c===null)mtwConsent.open();}   // declined, or no answer yet: clear anything an earlier visit left
     });
   })();
   </script>

@@ -253,7 +253,7 @@ def test_analytics_are_consent_gated(output_dir):
 # minified script, so any edit to it, or to the minifier, invalidates the policy. Keep this
 # value and the Cloudflare rule in step: when this test fails because the script changed on
 # purpose, paste the printed hash into the rule, then update the constant.
-CSP_SCRIPT_HASH = "sha256-jE29Xtc2hBcUFUPFc/Z2ymWsJjKkc2rwQNO/F2Bn0Bg="
+CSP_SCRIPT_HASH = "sha256-MPty7XanTVaHOIw5K0MjD+98NVQjWLm+ncSBtKe38Ps="
 
 
 def _inline_script(html_text: str) -> str:
@@ -296,9 +296,15 @@ def test_global_privacy_control_outranks_a_stored_acceptance(output_dir):
     The consent script therefore has to honour GPC before it acts on the stored choice.
     Checked in the template, because the publish step rewrites the minified branches."""
     template = (REPO_ROOT / "pelican-theme" / "templates" / "base.html").read_text(encoding="utf-8")
-    gpc = template.find("navigator.globalPrivacyControl===true)return")
+    gpc = template.find("navigator.globalPrivacyControl===true")
     load = template.find("if(c===true)load()")
-    assert gpc != -1, "the consent script no longer returns early on Global Privacy Control"
+    assert gpc != -1, "the consent script no longer branches on Global Privacy Control"
+    # The branch has to leave before the stored choice is read. Matching the whole
+    # statement rather than one spelling of it: the body gained a cookie clean-up on
+    # 2026-12-04 and a literal match on ")return" broke on a change that kept the
+    # behaviour intact.
+    assert re.search(r"globalPrivacyControl===true\)\s*\{?[^}]*return", template), (
+        "the consent script no longer returns early on Global Privacy Control")
     assert load != -1, "consent script shape changed; update this test"
     assert gpc < load, "the stored choice is acted on before Global Privacy Control is honoured"
     assert "globalPrivacyControl" in (output_dir / "index.html").read_text(encoding="utf-8")
@@ -423,7 +429,7 @@ def test_quoted_abstract_is_attributed_to_the_paper(output_dir):
 # its exact bytes. If the script or the minifier changes, the hash changes, and with an
 # enforcing policy the consent banner would stop working on the live site. This pins the
 # hash so the change is noticed here first.
-CONSENT_SCRIPT_SHA256 = "sha256-jE29Xtc2hBcUFUPFc/Z2ymWsJjKkc2rwQNO/F2Bn0Bg="
+CONSENT_SCRIPT_SHA256 = "sha256-MPty7XanTVaHOIw5K0MjD+98NVQjWLm+ncSBtKe38Ps="
 INLINE_SCRIPT_RE = re.compile(r"<script(?P<attrs>[^>]*)>(?P<body>.*?)</script>", re.S)
 
 
