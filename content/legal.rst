@@ -9,19 +9,12 @@ Impressum
 .. role:: link-flat(link)
   :class: m-flat m-text
 
-.. Persönliche akademische Website, daher Offenlegung nach § 25 Abs. 5 MedienG. Die
-   Website nennt keine Preise und schließt keine Verträge, verweist aber auf Angebote
-   von RNA Forecast e.U. Die vollständigen Unternehmensdaten nach § 5 ECG, samt
-   Geschäftsanschrift, stehen im Impressum auf rnaforecast.com und werden hier verlinkt
-   statt wiederholt.
-
-| Medieninhaber und Betreiber: Dr. Michael T. Wolfinger
-| Wohnort: Purkersdorf, Österreich
+| Medieninhaber und Betreiber: Dr. Michael T. Wolfinger, Purkersdorf, Österreich
 | E-Mail: michael.wolfinger@rnaforecast.com
 
 Grundlegende Richtung: persönliche akademische Website mit Informationen über
-Forschung, Publikationen, Vorträge und Lehre von Michael T. Wolfinger auf dem Gebiet
-der computergestützten RNA-Biologie und Bioinformatik.
+Forschung, Publikationen, Vorträge und Lehre von Michael T. Wolfinger auf den Gebieten
+der computergestützten RNA-Biologie und Bioinformatik sowie AI.
 
 Verweise auf Angebote von RNA Forecast
 ======================================
@@ -34,7 +27,5 @@ Unternehmensangaben nach § 5 ECG, einschließlich der Geschäftsanschrift, steh
 `Impressum von RNA Forecast <https://rnaforecast.com/impressum/>`_.
 
 Die Formulare dieser Website werden über den Formulardienst unter
-``forms.rnaforecast.com`` verarbeitet. Welche Daten dabei verarbeitet werden und wie
-lange sie gespeichert bleiben, steht in der Datenschutzerklärung.
-
+``forms.rnaforecast.com`` verarbeitet. Details dazu finden Sie in der
 :link-flat:`Datenschutzerklärung <{filename}datenschutz.rst>`
