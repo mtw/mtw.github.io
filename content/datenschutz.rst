@@ -52,7 +52,9 @@ Was Sie in ein Formular eintragen (je nach Formular Name, E-Mail-Adresse, Zugeh�
 Studiengang, Betreff und Nachricht), wird an mich übermittelt, um Ihre Anfrage zu
 beantworten. Rechtsgrundlage sind die Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. b
 DSGVO) und das berechtigte Interesse an einem funktionierenden, spamfreien Kontaktweg
-(Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung läuft über Cloudflare und den
+(Art. 6 Abs. 1 lit. f DSGVO). Seiten mit einem Formular laden dafür Cloudflare Turnstile, das prüft,
+ob ein Mensch das Formular absendet. Cloudflare verarbeitet dabei technische Merkmale Ihres
+Browsers und Ihre IP-Adresse. Den dabei erzeugten Prüfwert speichere ich nicht. Die Übermittlung läuft über Cloudflare und den
 Versanddienst **Resend** (Resend, Inc., USA), beide als Auftragsverarbeiter mit
 EU-Standardvertragsklauseln. Die Eingaben werden gelöscht, sobald die Anfrage erledigt
 ist, spätestens zwölf Monate nach Eingang. Die Nutzung der Formulare ist freiwillig,

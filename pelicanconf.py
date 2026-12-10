@@ -46,7 +46,8 @@ PLUGINS = ['m.htmlsanity',
            'mtw_meta',
            'mtw_doi',
            'mtw_abstract',
-           'mtw_redirects']
+           'mtw_redirects',
+           'mtw_turnstile']
 
 # Category listings are disallowed in robots.txt and the publications/papers/ stubs are
 # canonicalised to their blog posts, so neither belongs in the sitemap. (Redirect stubs
@@ -313,3 +314,8 @@ M_TAG_INTROS = {
 <p>Two methods papers brought this into ViennaRNA (the comparison of SHAPE-to-pseudo-energy conversions, and the perturbation-vector approach), an application to the BVDV IRES, and the tutorial that walks through folding with reactivities in RNAfold, including what to do with partial data. The glossary covers <a href="/glossary/#shape">SHAPE</a>, <a href="/glossary/#reactivity">reactivity</a> and <a href="/glossary/#soft-constraints">soft constraints</a>.</p>''',
     },
 }
+
+# Turnstile sitekey for the forms posting to the form handler (plugins/mtw_turnstile.py
+# inserts the widget). Public by design; the secret lives only in the Worker. Empty means
+# no widget, so the site builds and deploys unchanged until a widget exists.
+TURNSTILE_SITEKEY = '0x4AAAAAAGpnQUe-NLENbDSU'
