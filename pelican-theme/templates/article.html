@@ -106,10 +106,15 @@
 
   {% if article.content %}
   <div class="article-body{% if article.bridge == 'rna' and TRAINING_CARD_ACTIVE %} has-train-card{% endif %}">
+<!-- content -->
+{{ article.content|trim }}
+<!-- /content -->
   {#- Training card: right column on wide screens, hidden on narrow ones, where the author
-      note below does the same job. Announcement and pointer only, no price. -#}
+      note below does the same job. Announcement and pointer only, no price. It comes after the
+      content and carries `hidden`, so reader views, text extraction and a cached stylesheet
+      without these rules never show it as article text; the stylesheet shows it on wide screens. -#}
   {% if article.bridge == 'rna' and TRAINING_CARD_ACTIVE %}
-  <aside class="train-rail" aria-label="Announcement">
+  <aside class="train-rail" aria-label="Announcement" hidden data-nosnippet>
     <div class="train-card">
       <div class="eyebrow">{{ TRAINING_CARD.eyebrow|e }}</div>
       <p class="train-title">{{ TRAINING_CARD.title|e }}</p>
@@ -118,9 +123,6 @@
     </div>
   </aside>
   {% endif %}
-<!-- content -->
-{{ article.content|trim }}
-<!-- /content -->
   </div>
   {% endif %}
 

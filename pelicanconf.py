@@ -335,3 +335,8 @@ TRAINING_CARD = {
     'note': 'ViennaRNA training from the developers runs online in February 2027',
 }
 TRAINING_CARD_ACTIVE = datetime.date.today() <= TRAINING_CARD['until']
+
+# Content hash of the stylesheet, appended as ?v= to its link so a deploy that changes the
+# CSS is fetched at once instead of after the cache lifetime. The file's URL is unchanged.
+import hashlib as _hashlib
+CSS_VERSION = _hashlib.sha256(open('pelican-theme/static/m-mtw.css', 'rb').read()).hexdigest()[:10]
