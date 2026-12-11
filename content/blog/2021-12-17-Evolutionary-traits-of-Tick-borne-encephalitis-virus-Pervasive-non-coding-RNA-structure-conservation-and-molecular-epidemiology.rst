@@ -28,6 +28,10 @@ Pervasive non-coding RNA structure conservation and molecular epidemiology of TB
 .. role:: doi(link)
   :class: doi
 
+.. container:: series-note
+
+   The *Viruses* Special Issue :link-flat:`Functional RNAs in Virology <{filename}/blog/2026-12-11-functional-rnas-in-virology-deadline-2027.rst>`, which I edit as Guest Editor, accepts submissions until 31 October 2027.
+
 .. container:: m-col-t-10 m-center-t m-col-s-10 m-center-s m-col-m-6 m-right-m
 
    .. figure:: {static}/files/papers/preview/Preview__Kutschera-2022.001small.webp

@@ -34,6 +34,10 @@ Rational Design of Mechanically Active RNAs
    in *Nucleic Acids Research*. The final publication is discussed in
    :link-flat:`Rational design of mechanically active RNAs <{filename}/blog/2026-05-12-Rational-design-of-mechanically-active-RNAs-in-Nucleic-Acids-Research.rst>`.
 
+.. container:: series-note
+
+   The *Viruses* Special Issue :link-flat:`Functional RNAs in Virology <{filename}/blog/2026-12-11-functional-rnas-in-virology-deadline-2027.rst>`, which I edit as Guest Editor, accepts submissions until 31 October 2027.
+
 .. container:: m-col-t-10 m-center-t m-col-s-10 m-center-s m-col-m-6 m-right-m
 
    .. figure:: {static}/files/papers/preview/Preview__Walter-2026.001small.png

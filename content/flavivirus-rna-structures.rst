@@ -147,6 +147,6 @@ and the terms used here, e.g. :link-flat:`3′ UTR <{filename}/glossary.rst#utr3
 :link-flat:`pseudoknot <{filename}/glossary.rst#pseudoknot>`, are defined in the
 :link-flat-strong:`glossary <{filename}/glossary.rst>`. All posts on this subject are
 collected on the topic pages :link-flat:`flavivirus </blog/tag/flavivirus.html>` and
-:link-flat:`xrRNA </blog/tag/xrrna.html>`. I was guest editor of a *Viruses* special issue on
-:link-flat:`functional RNAs in virology <{filename}/blog/2025-07-29-Functional-RNAs-in-Virology.rst>`
-on the same subject.
+:link-flat:`xrRNA </blog/tag/xrrna.html>`. I am Guest Editor of the *Viruses* Special Issue
+:link-flat:`Functional RNAs in Virology <{filename}/blog/2026-12-11-functional-rnas-in-virology-deadline-2027.rst>`
+on the same subject, which accepts submissions until 31 October 2027.
