@@ -105,7 +105,19 @@
   {% endif %}
 
   {% if article.content %}
-  <div class="article-body">
+  <div class="article-body{% if article.bridge == 'rna' and TRAINING_CARD_ACTIVE %} has-train-card{% endif %}">
+  {#- Training card: right column on wide screens, hidden on narrow ones, where the author
+      note below does the same job. Announcement and pointer only, no price. -#}
+  {% if article.bridge == 'rna' and TRAINING_CARD_ACTIVE %}
+  <aside class="train-rail" aria-label="Announcement">
+    <div class="train-card">
+      <div class="eyebrow">{{ TRAINING_CARD.eyebrow|e }}</div>
+      <p class="train-title">{{ TRAINING_CARD.title|e }}</p>
+      {% for line in TRAINING_CARD.lines %}<p class="train-line">{{ line|e }}</p>{% endfor %}
+      <a class="train-link" href="{{ TRAINING_CARD.url|e }}?utm_source=michaelwolfinger.com&amp;utm_medium=side-card&amp;utm_campaign={{ article.slug|e }}">{{ TRAINING_CARD.link_text|e }} &rarr;</a>
+    </div>
+  </aside>
+  {% endif %}
 <!-- content -->
 {{ article.content|trim }}
 <!-- /content -->
@@ -121,7 +133,11 @@
   <div class="article-body" style="padding-top:0">
     <aside class="author-note" aria-label="Author note">
       {% if article.bridge == 'rna' %}
-      <p>Michael T. Wolfinger works on computational RNA biology in Vienna. A hands-on ViennaRNA training is in preparation at RNA Forecast, and <a href="{{ bridge_url|e }}#viennarna">the waitlist is open</a>.</p>
+      {% if TRAINING_CARD_ACTIVE %}
+      <p>Michael T. Wolfinger works on computational RNA biology in Vienna. {{ TRAINING_CARD.note|e }}, with <a href="{{ bridge_url|e }}">details at RNA Forecast</a>.</p>
+      {% else %}
+      <p>Michael T. Wolfinger works on computational RNA biology in Vienna. ViennaRNA training from the developers is offered at <a href="{{ bridge_url|e }}">RNA Forecast</a>.</p>
+      {% endif %}
       {% else %}
       <p>A workshop on local AI coding tools for research groups is in preparation at RNA Forecast, and you can <a href="{{ bridge_url|e }}#waitlist">join the list</a>.</p>
       {% endif %}

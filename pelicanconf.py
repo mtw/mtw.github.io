@@ -319,3 +319,19 @@ M_TAG_INTROS = {
 # inserts the widget). Public by design; the secret lives only in the Worker. Empty means
 # no widget, so the site builds and deploys unchanged until a widget exists.
 TURNSTILE_SITEKEY = '0x4AAAAAAGpnQUe-NLENbDSU'
+
+# Training card: a pointer to the current ViennaRNA training on rnaforecast.com, shown in
+# the right column of posts marked ":bridge: rna" on wide screens. Announcement only, no
+# price. It disappears from builds after `until`; the author note falls back with it.
+TRAINING_CARD = {
+    'until': datetime.date(2027, 2, 17),
+    'eyebrow': 'ViennaRNA training from the developers',
+    'title': 'Folding and the ensemble',
+    'lines': ['Online, 8–9 or 18–19 February 2027',
+              'Two afternoons, 14:00–17:30 Vienna time',
+              'Four participants per cohort'],
+    'link_text': 'Details at RNA Forecast',
+    'url': 'https://rnaforecast.com/training/',
+    'note': 'ViennaRNA training from the developers runs online in February 2027',
+}
+TRAINING_CARD_ACTIVE = datetime.date.today() <= TRAINING_CARD['until']
