@@ -253,7 +253,7 @@ def test_analytics_are_consent_gated(output_dir):
 # minified script, so any edit to it, or to the minifier, invalidates the policy. Keep this
 # value and the Cloudflare rule in step: when this test fails because the script changed on
 # purpose, paste the printed hash into the rule, then update the constant.
-CSP_SCRIPT_HASH = "sha256-MPty7XanTVaHOIw5K0MjD+98NVQjWLm+ncSBtKe38Ps="
+CSP_SCRIPT_HASH = "sha256-4zQUUNFOcs1SmXL69cAfl9S7yX9wujo+6FjMfhOUxOg="
 
 
 def _inline_script(html_text: str) -> str:
@@ -429,7 +429,7 @@ def test_quoted_abstract_is_attributed_to_the_paper(output_dir):
 # its exact bytes. If the script or the minifier changes, the hash changes, and with an
 # enforcing policy the consent banner would stop working on the live site. This pins the
 # hash so the change is noticed here first.
-CONSENT_SCRIPT_SHA256 = "sha256-MPty7XanTVaHOIw5K0MjD+98NVQjWLm+ncSBtKe38Ps="
+CONSENT_SCRIPT_SHA256 = "sha256-4zQUUNFOcs1SmXL69cAfl9S7yX9wujo+6FjMfhOUxOg="
 INLINE_SCRIPT_RE = re.compile(r"<script(?P<attrs>[^>]*)>(?P<body>.*?)</script>", re.S)
 
 
