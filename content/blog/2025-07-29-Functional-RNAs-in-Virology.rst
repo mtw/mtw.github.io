@@ -2,7 +2,7 @@ Functional RNAs in Virology
 ###########################
 
 :date: 2025-07-29
-:modified: 2025-07-30
+:modified: 2026-12-11
 :tags: virus bioinformatics; non-coding RNA; xrRNA; flavivirus; alphavirus
 :category: outreach
 :section: talks
@@ -22,6 +22,8 @@ Functional RNAs in Virology
 
 .. role:: doi(link)
   :class: doi
+
+*Update, December 2026: the submission deadline has been extended to 31 October 2027, see* :link-flat:`the announcement <{filename}/blog/2026-12-11-functional-rnas-in-virology-deadline-2027.rst>`.
 
 I’m honored to serve as Guest Editor of the :link-flat-strong:`Functional RNAs in Virology <https://www.mdpi.com/journal/viruses/special_issues/3R6GL2NBRK>` Special Issue. My goal is to curate a collection of high-quality articles that explore how viral RNAs, both structured and unstructured, control translation, replication, genome packaging, immune evasion, and host adaptation.
 
@@ -66,19 +68,16 @@ This Special Issue will serve as a timely and interdisciplinary resource for res
 Details & Submission
 --------------------
 
-.. container:: m-row
+.. raw:: html
 
-  .. container:: m-col-l-4 m-col-m-4 m-container-inflatable
-
-    .. block-info:: Manuscript Deadline
-
-      28 February 2026
-
-  .. container:: m-col-l-4 m-col-m-4 m-container-inflatable
-
-    .. block-info:: Submission
-
-      :link-flat:`👉 Submit your manuscript <https://susy.mdpi.com/user/manuscripts/upload?form[journal_id]=8&form[special_issue_id]=249189>`
+  <div class="detail-card" style="margin:1.4rem 0 1.6rem">
+    <div class="row"><span class="k">Journal</span><span class="v"><em>Viruses</em> (MDPI), open access</span></div>
+    <div class="row"><span class="k">Guest Editor</span><span class="v">Michael T. Wolfinger</span></div>
+    <div class="row"><span class="k">Deadline</span><span class="v">31 October 2027 (extended in December 2026)</span></div>
+    <div class="row"><span class="k">Article types</span><span class="v">original research, reviews</span></div>
+    <div class="row"><span class="k">Special Issue</span><span class="v"><a href="https://www.mdpi.com/journal/viruses/special_issues/3R6GL2NBRK">Functional RNAs in Virology on mdpi.com &rarr;</a></span></div>
+    <div class="row"><span class="k">Submission</span><span class="v"><a href="https://susy.mdpi.com/user/manuscripts/upload?form[journal_id]=8&amp;form[special_issue_id]=249189">Submit a manuscript &rarr;</a></span></div>
+  </div>
 
 
 Join the Conversation
