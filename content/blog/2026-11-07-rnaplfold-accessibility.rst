@@ -226,9 +226,9 @@ Practical notes
 What each of these mistakes costs a project, in months and in experiments, is worked
 out in :link-flat:`What a wrong RNA structure costs <{filename}/blog/2026-11-15-what-a-wrong-rna-structure-costs.rst>`.
 
-Choosing a window and a span for a particular design problem is the kind of question the
-:link-flat:`ViennaRNA training modules and workshops <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
-in preparation for 2027 are built around.
+Choosing a window and a span for a particular design problem is the kind of question
+:link-flat:`ViennaRNA training from the developers <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
+is built around. The first online cohorts run in February 2027.
 
 Further reading
 ---------------

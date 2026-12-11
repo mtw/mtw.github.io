@@ -2,17 +2,24 @@ ViennaRNA training from the developers, starting in 2027
 ########################################################
 
 :date: 2026-10-28 18:00
+:modified: 2026-12-11
 :tags: ViennaRNA; tools
 :category: outreach
 :section: talks
 :slug: viennarna-training-workshops-2027
 :title: ViennaRNA training from the developers, starting in 2027
-:summary: ViennaRNA training from the developers is in preparation at RNA Forecast, planned to begin in early 2027. An introduction on RNA secondary structure and the Boltzmann ensemble comes first, with further courses after it. The training is for researchers who use RNA structure prediction in their own work and want to understand the results well enough to base decisions on them. The waiting list is open.
-:description: ViennaRNA training from the developers, for experimental and computational researchers. Planned for early 2027 at RNA Forecast. Waiting list open.
+:summary: ViennaRNA training from the developers at RNA Forecast begins in February 2027. An introduction on RNA secondary structure and the Boltzmann ensemble comes first, with further courses after it. The training is for researchers who use RNA structure prediction in their own work and want to understand the results well enough to base decisions on them. The first online cohorts run in February 2027.
+:description: ViennaRNA training from the developers, for experimental and computational researchers, at RNA Forecast. First online cohorts in February 2027.
 :social_image: {static}/static/og-viennarna-training-cloverleaf-1200x630.png
 
 .. role:: link-flat(link)
   :class: m-flat m-text
+
+.. frame:: Update, December 2026
+
+   The first dates are set. The base module, Folding and the ensemble, runs online on
+   8–9 and 18–19 February 2027, for at most four participants per cohort. Details are on
+   the `training page at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=viennarna&utm_content=workshops-post-update>`_.
 
 Whenever it comes to RNA secondary structure prediction, running the calculation is the
 easy part. RNAfold returns a predicted structure, a minimum free energy and, on request,

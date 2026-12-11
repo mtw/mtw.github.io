@@ -19,13 +19,12 @@ ViennaRNA 2.8.0: cross-linking data, global equilibrium probabilities, modified 
 
    :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · :link-flat:`SHAPE and chemical probing data <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · 2.8.0 release note (this post)
 
-.. frame:: Training in preparation
+.. frame:: ViennaRNA training from the developers
 
-   A hands-on ViennaRNA course for research groups is being prepared, covering what a
-   prediction tells you, how probing data go into it and where the limits are. It has no
-   date yet. The `ViennaRNA training waiting list at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=viennarna&utm_content=release-2-8-0#viennarna>`_
-   sends one e-mail when a first date exists, and the form has a field for topics you
-   would like covered.
+   The first module, Folding and the ensemble, covers what a prediction tells you, how the
+   ensemble enters it and where the limits are. It runs online on 8–9 and 18–19 February
+   2027, for at most four participants per cohort. Details are on the
+   `training page at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=viennarna&utm_content=release-2-8-0>`_.
 
 `ViennaRNA 2.8.0 <https://github.com/ViennaRNA/ViennaRNA/releases/tag/v2.8.0>`_ was released
 on 6 November 2026. Twenty-six additions, and three of them change what kinds of

@@ -128,9 +128,9 @@
         <p>The complete list since 2002, every paper with abstract, DOI and PDF.</p>
       </a>
       <a class="tile t-dark" href="https://rnaforecast.com">
-        <span class="t-eyebrow">Independent research platform</span>
+        <span class="t-eyebrow">My company</span>
         <h3>RNA Forecast</h3>
-        <p>Current projects, software, and the ViennaRNA training in preparation for 2027. rnaforecast.com &rarr;</p>
+        <p>Current projects, software, and ViennaRNA training from the developers{% if TRAINING_CARD_ACTIVE %}, online in February 2027{% endif %}. rnaforecast.com &rarr;</p>
       </a>
     </div>
   </section>
@@ -200,7 +200,7 @@
   <section class="rf-band">
     <div class="inner">
       <div>
-        <div class="eyebrow">{{ page.rf_band_eyebrow or 'Independent research platform' }}</div>
+        <div class="eyebrow">{{ page.rf_band_eyebrow or 'My company' }}</div>
         <p>{{ page.rf_band|striptags }}</p>
       </div>
       <a class="btn-light" href="{{ page.rf_band_url or 'https://rnaforecast.com' }}">{{ page.rf_band_label or 'RNA Forecast' }} &rarr;</a>

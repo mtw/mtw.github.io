@@ -343,9 +343,9 @@ Practical consequences
 What each of these mistakes costs a project, in months and in experiments, is worked
 out in :link-flat:`What a wrong RNA structure costs <{filename}/blog/2026-11-15-what-a-wrong-rna-structure-costs.rst>`.
 
-Working through this material with the people who wrote the package is the subject of a
-series of :link-flat:`ViennaRNA training modules and workshops <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
-in preparation for 2027.
+Working through this material with the people who wrote the package is the subject of
+:link-flat:`ViennaRNA training from the developers <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`,
+which starts with two online cohorts in February 2027.
 
 Further reading
 ---------------
