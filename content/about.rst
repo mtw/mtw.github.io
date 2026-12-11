@@ -19,7 +19,7 @@ About
      <div>
        <p class="lede">I am an independent Principal Investigator in computational RNA biology based in Vienna, Austria. Over more than two decades I have worked on how RNA molecules fold, function, and evolve, combining biophysical modeling, algorithm development, and reproducible scientific software.</p>
 
-       <p>Since 2025 I have pursued independently led research through <a href="https://rnaforecast.com">RNA Forecast</a>, the platform through which I conduct research, software development, and collaborations. I maintain long-standing collaborations with academic groups, including the <a href="https://www.tbi.univie.ac.at/">Theoretical Biochemistry Group (TBI)</a> at the University of Vienna, a long-standing center of RNA bioinformatics and home of the <a href="https://www.tbi.univie.ac.at/RNA">ViennaRNA Package</a>.</p>
+       <p>Since 2025 I have pursued independently led research through <a href="https://rnaforecast.com">RNA Forecast</a>, my own company, which carries my research, software development, training, and collaborations. I remain associated with the <a href="https://www.tbi.univie.ac.at/">Theoretical Biochemistry Group (TBI)</a> at the University of Vienna, a long-standing center of RNA bioinformatics and home of the <a href="https://www.tbi.univie.ac.at/RNA">ViennaRNA Package</a>, where I also teach. Beyond that, I maintain long-standing collaborations with academic groups across Europe and overseas.</p>
 
        <p>In 2023 and 2024 I held a Visiting Professorship as W2 Substitute Chair at the University of Freiburg. From 2019 to 2025 I was a University Assistant and Principal Investigator at the University of Vienna, following postdoctoral positions at the University of Vienna and the Medical University of Vienna.</p>
 
@@ -39,7 +39,7 @@ About
 
        <h2 class="sec-head">Selected scientific positions</h2>
        <div class="data-list">
-         <div class="data-row"><span class="k">2025&ndash;present</span><span>Independent Principal Investigator, Vienna</span></div>
+         <div class="data-row"><span class="k">2025&ndash;present</span><span>Independent Principal Investigator, RNA Forecast, Vienna</span></div>
          <div class="data-row"><span class="k">2023&ndash;2024</span><span>Visiting Professor / W2 Substitute Chair, University of Freiburg</span></div>
          <div class="data-row"><span class="k">2019&ndash;2025</span><span>University Assistant and Principal Investigator, University of Vienna</span></div>
          <div class="data-row"><span class="k">2016&ndash;2018</span><span>Postdoctoral Research Associate, Medical University of Vienna</span></div>
@@ -60,7 +60,8 @@ About
            <div class="kv"><div class="kv-k">Role</div><div class="kv-v">Independent Principal Investigator</div></div>
            <div class="kv"><div class="kv-k">Field</div><div class="kv-v">Computational RNA biology</div></div>
            <div class="kv"><div class="kv-k">Location</div><div class="kv-v">Vienna, Austria</div></div>
-           <div class="kv"><div class="kv-k">Platform</div><div class="kv-v">RNA Forecast</div></div>
+           <div class="kv"><div class="kv-k">Company</div><div class="kv-v">RNA Forecast</div></div>
+           <div class="kv"><div class="kv-k">Associated with</div><div class="kv-v">TBI, University of Vienna</div></div>
            <div class="side-links">
              <a href="https://orcid.org/0000-0003-0925-5205">ORCID &rarr;</a>
              <a href="https://scholar.google.at/citations?user=w0PHGnEAAAAJ&amp;hl=en">Google Scholar &rarr;</a>

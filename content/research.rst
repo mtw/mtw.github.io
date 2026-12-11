@@ -92,6 +92,6 @@ Research
 
    <p>The <a href="/publications/">publication list</a> gives the formal record of this work. Many of the papers also have a <a href="/blog/">blog post</a> that explains the methods and the biological context in more depth.</p>
 
-   <p>I pursue independently led research through <a href="https://rnaforecast.com">RNA Forecast</a>, the platform for my software development and collaborations. Current independently led projects, research themes, and RNA Forecast-affiliated publications are maintained there.</p>
+   <p>I pursue independently led research through <a href="https://rnaforecast.com">RNA Forecast</a>, my own company, which also carries my software development and collaborations. Current independently led projects, research themes, and RNA Forecast-affiliated publications are maintained there.</p>
 
    <p>Much of this work is computational and I carry it out independently. Where a question needs experiments, I work with partners in RNA bioinformatics, structural biology, virology, and synthetic biology, above all the <a href="https://www.tbi.univie.ac.at/">Theoretical Biochemistry Group (TBI)</a> at the University of Vienna, with whom I have collaborated for many years. Research collaborations are listed on the <a href="/collaborations/">collaborations</a> page, and current supervision on the <a href="/team/">people and supervision</a> page.</p>

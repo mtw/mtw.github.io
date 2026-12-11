@@ -20,6 +20,8 @@ Contact
        <div class="detail-card">
          <div class="row"><span class="k">Name</span><span class="v">Michael T. Wolfinger</span></div>
          <div class="row"><span class="k">Role</span><span class="v">Independent Principal Investigator</span></div>
+         <div class="row"><span class="k">Company</span><span class="v"><a href="https://rnaforecast.com">RNA Forecast</a></span></div>
+         <div class="row"><span class="k">Associated with</span><span class="v">Theoretical Biochemistry Group (TBI), University of Vienna</span></div>
          <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:michael.wolfinger@rnaforecast.com">michael.wolfinger@rnaforecast.com</a></span></div>
          <div class="row"><span class="k">University collaboration contact</span><span class="v"><a href="mailto:michael.wolfinger@univie.ac.at">michael.wolfinger@univie.ac.at</a></span></div>
          <div class="row"><span class="k">Location</span><span class="v">Vienna, Austria</span></div>
@@ -67,8 +69,8 @@ Contact
 
      <div class="card-stack">
        <div class="card-dark">
-         <div class="eyebrow">Independent research platform</div>
-         <p>Independently led research, software development, and collaborations are maintained on RNA Forecast.</p>
+         <div class="eyebrow">My company</div>
+         <p>RNA Forecast is my company. It carries my independently led research, software development, training, and collaborations.</p>
          <a class="btn-light" href="https://rnaforecast.com">RNA Forecast &rarr;</a>
        </div>
        <div class="card-panel">
