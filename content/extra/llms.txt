@@ -2,7 +2,7 @@
 
 > Independent Principal Investigator in computational RNA biology, based in Vienna, Austria. Research on RNA secondary structure, folding kinetics, functional RNA design, RNA-protein recognition, and structured viral RNAs; author of tools in the ViennaRNA ecosystem. Independent research is conducted through RNA Forecast (https://rnaforecast.com), his own company.
 
-Michael T. Wolfinger held positions at the University of Vienna (University Assistant and Principal Investigator, 2019-2025), a Visiting Professorship (W2 Substitute Chair) at the University of Freiburg (2023-2024), and postdoctoral positions at the University of Vienna and the Medical University of Vienna. Since 2025 he pursues independently led research through RNA Forecast. He remains associated with the Theoretical Biochemistry Group (TBI) at the University of Vienna, where he also teaches. He collaborates with academic groups across Europe and overseas.
+Michael T. Wolfinger held positions at the University of Vienna (University Assistant and Principal Investigator, 2019-2025), a Visiting Professorship (W2 Substitute Chair) at the University of Freiburg (2023-2024), and postdoctoral positions at the University of Vienna and the Medical University of Vienna. RNA Forecast, which he founded in 2023, has carried his independently led research since 2025. He remains associated with the Theoretical Biochemistry Group (TBI) at the University of Vienna, where he also teaches. He collaborates with academic groups across Europe and overseas.
 
 Identifiers: ORCID https://orcid.org/0000-0003-0925-5205 · Google Scholar https://scholar.google.at/citations?user=w0PHGnEAAAAJ · Contact michael.wolfinger@rnaforecast.com
 
