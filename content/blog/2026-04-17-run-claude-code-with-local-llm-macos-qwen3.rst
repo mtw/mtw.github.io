@@ -35,13 +35,6 @@ The trade-off is capability, because a 20–30B local model is a competent assis
 scripts, refactoring and documentation, but not a substitute for the frontier models on
 large multi-file tasks.
 
-.. frame:: Workshop in preparation
-
-   These setup notes are what a half-day workshop for research groups is built on, for
-   groups whose unpublished data and code must not leave their own machines. It has no
-   date yet. The `waiting list at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=apple-silicon#local-ai-tools>`_
-   sends one e-mail when a first date exists, and nothing else.
-
 Prerequisites
 -------------
 
@@ -339,8 +332,9 @@ and :link-flat:`OpenAI Codex CLI with a local model <{filename}/blog/2026-09-24-
    The setup above is the easy half. Whether a local model is good enough for the code
    your group actually works with is a question that can only be answered on that code,
    with the tasks you run and the hardware you have. If that is the question in front of
-   you, the `same waiting list <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=apple-silicon-end#local-ai-tools>`_
-   takes a note of it, and I will know what to prepare.
+   you, the
+   `demonstration at RNA Forecast <https://rnaforecast.com/training/local-ai-tools/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=apple-silicon-end#local-ai-tools>`_ on 11 February
+   shows how such a test is set up, on examples from computational biology.
 
 Sources: `LM Studio, Claude Code integration <https://lmstudio.ai/docs/integrations/claude-code>`_ ·
 `LM Studio, Anthropic compatibility endpoints <https://lmstudio.ai/docs/developer/anthropic-compat>`_ ·

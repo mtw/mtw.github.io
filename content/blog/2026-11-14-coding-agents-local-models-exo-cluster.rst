@@ -20,13 +20,6 @@ Four coding agents against ten local models on an exo cluster
 
    Local AI coding tools, a short series: :link-flat:`Claude Code with LM Studio <{filename}/blog/2026-04-17-run-claude-code-with-local-llm-macos-qwen3.rst>` · :link-flat:`Claude Code with Ollama <{filename}/blog/2026-09-24-run-claude-code-with-ollama.rst>` · :link-flat:`Codex CLI with a local model <{filename}/blog/2026-09-24-codex-cli-local-model-lm-studio-ollama.rst>` · :link-flat:`Claude Code for data analysis with a local model <{filename}/blog/2026-10-28-claude-code-csv-reproducible-analysis.rst>` · four agents against ten models (this post)
 
-.. frame:: Workshop in preparation
-
-   Measurements like these are what a half-day workshop for research groups is built on,
-   for groups whose unpublished data and code must not leave their own machines. It has
-   no date yet. The `waiting list at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=agent-matrix#local-ai-tools>`_
-   sends one e-mail when a first date exists, and nothing else.
-
 In the :link-flat:`Codex post <{filename}/blog/2026-09-24-codex-cli-local-model-lm-studio-ollama.rst>`
 of this series I wrote that Codex had taken a gemma model down on my exo cluster and
 that I did not know why. Since then I have done the measurement properly, with every

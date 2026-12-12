@@ -325,6 +325,7 @@ TURNSTILE_SITEKEY = '0x4AAAAAAGpnQUe-NLENbDSU'
 # price. It disappears from builds after `until`; the author note falls back with it.
 TRAINING_CARD = {
     'until': datetime.date(2027, 2, 17),
+    'inverse': True,
     'eyebrow': 'ViennaRNA training from the developers',
     'title': 'Folding and the ensemble',
     'lines': ['Online, 8–9 or 18–19 February 2027',
@@ -335,6 +336,21 @@ TRAINING_CARD = {
     'note': 'ViennaRNA training from the developers runs online in February 2027',
 }
 TRAINING_CARD_ACTIVE = datetime.date.today() <= TRAINING_CARD['until']
+
+# The same card for posts with ":bridge: tools", announcing the local AI workshop.
+TOOLS_CARD = {
+    'until': datetime.date(2027, 2, 11),
+    'inverse': True,
+    'eyebrow': 'Live demonstration for research groups',
+    'title': 'Local AI coding tools',
+    'lines': ['Online, Thursday 11 February 2027',
+              'One afternoon, 14:00–18:00 Vienna time',
+              'Coding agents on consumer hardware, computational biology examples'],
+    'link_text': 'Details at RNA Forecast',
+    'url': 'https://rnaforecast.com/training/local-ai-tools/',
+    'note': 'A half-day live demonstration of local AI coding tools for research groups runs online on 11 February 2027',
+}
+TOOLS_CARD_ACTIVE = datetime.date.today() <= TOOLS_CARD['until']
 
 # Content hash of the stylesheet, appended as ?v= to its link so a deploy that changes the
 # CSS is fetched at once instead of after the cache lifetime. The file's URL is unchanged.

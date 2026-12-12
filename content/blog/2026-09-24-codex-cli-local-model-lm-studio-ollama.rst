@@ -31,13 +31,6 @@ with Codex 0.163, LM Studio 0.4.16 and Ollama 0.40. Codex differs from Claude Co
 two ways that matter locally. It speaks OpenAI's *Responses* API only. It uses more
 context.
 
-.. frame:: Workshop in preparation
-
-   These setup notes are what a half-day workshop for research groups is built on, for
-   groups whose unpublished data and code must not leave their own machines. It has no
-   date yet. The `waiting list at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=codex-cli#local-ai-tools>`_
-   sends one e-mail when a first date exists, and nothing else.
-
 Prerequisites
 -------------
 
@@ -416,8 +409,9 @@ scripting a research group does every day.
    The setup above is the easy half. Whether a local model is good enough for the code
    your group actually works with is a question that can only be answered on that code,
    with the tasks you run and the hardware you have. If that is the question in front of
-   you, the `same waiting list <https://rnaforecast.com/training/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=codex-cli-end#local-ai-tools>`_
-   takes a note of it, and I will know what to prepare.
+   you, the
+   `demonstration at RNA Forecast <https://rnaforecast.com/training/local-ai-tools/?utm_source=michaelwolfinger&utm_medium=referral&utm_campaign=local-ai-tools&utm_content=codex-cli-end#local-ai-tools>`_ on 11 February
+   shows how such a test is set up, on examples from computational biology.
 
 Sources: `LM Studio, Codex integration <https://lmstudio.ai/docs/integrations/codex>`_ ·
 `Ollama, Codex CLI integration <https://docs.ollama.com/integrations/codex>`_ ·
