@@ -18,6 +18,7 @@ SITE_HOSTS = {"michaelwolfinger.com", "www.michaelwolfinger.com"}
 # fixture: once a URL is here it must keep producing a file, because it is live and
 # indexed. Add a line only when a new page goes online, never to silence a failure.
 INTENDED_ADDITIONS = {
+    "https://michaelwolfinger.com/blog/2026/local-coding-agents-mac-mini-m4-pro/",
     "https://michaelwolfinger.com/collaborations/",
     "https://michaelwolfinger.com/flavivirus-rna-structures/",
     "https://michaelwolfinger.com/rna-folding-kinetics/",

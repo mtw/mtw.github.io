@@ -1,17 +1,16 @@
 Local coding agents on a Mac mini M4 Pro: gpt-oss:20b, Qwen3-Coder and Gemma 4 on RNA folding code
 ###################################################################################################
 
-:date: 2026-12-16
-:status: draft
+:date: 2026-12-12
 :tags: AI; tools
-:category: howto
-:section: guides
+:category: benchmarks
+:section: benchmarks
 :bridge: tools
 :slug: local-coding-agents-mac-mini-m4-pro
 :feedback: guide
 :title: Local coding agents on a Mac mini M4 Pro: gpt-oss:20b, Qwen3-Coder and Gemma 4 on RNA folding code
 :summary: Local language models as coding agents on a Mac mini with an M4 Pro and 24 GB of memory, served by Ollama and driven by the pi agent, on four RNA bioinformatics tasks graded against exact answers. gpt-oss:20b writes the two easy programs correctly every time, in about a minute. On Zuker and McCaskill folding no model that runs on this machine got beyond half of the checks. Which models qualify, why speed and not memory decides, how the models fail, and how to give an agent the full context length in Ollama.
-:description: gpt-oss:20b, Qwen3-Coder 30B, Gemma 4 and others as local coding agents on a 24 GB Mac mini M4 Pro, tested on RNA folding code with exact graders. Includes the fix for Ollama's 8K context default.
+:description: gpt-oss:20b, Qwen3-Coder 30B and Gemma 4 as local coding agents on a 24 GB Mac mini M4 Pro, tested on RNA folding code, with the fix for Ollama's 8K context.
 
 .. role:: link-flat(link)
   :class: m-flat m-text
