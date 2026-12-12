@@ -18,7 +18,7 @@ Run OpenAI Codex CLI with a local model (LM Studio, Ollama or exo)
 
 .. container:: series-note
 
-   Local AI coding tools, a short series: :link-flat:`Claude Code with LM Studio <{filename}/blog/2026-04-17-run-claude-code-with-local-llm-macos-qwen3.rst>` · :link-flat:`Claude Code with Ollama <{filename}/blog/2026-09-24-run-claude-code-with-ollama.rst>` · Codex CLI with a local model (this post) · :link-flat:`Claude Code for data analysis with a local model <{filename}/blog/2026-10-28-claude-code-csv-reproducible-analysis.rst>` · :link-flat:`four agents against ten models <{filename}/blog/2026-11-14-coding-agents-local-models-exo-cluster.rst>`
+   Local AI coding tools, a short series: :link-flat:`Claude Code with LM Studio <{filename}/blog/2026-04-17-run-claude-code-with-local-llm-macos-qwen3.rst>` · :link-flat:`Claude Code with Ollama <{filename}/blog/2026-09-24-run-claude-code-with-ollama.rst>` · Codex CLI with a local model (this post) · :link-flat:`Claude Code for data analysis with a local model <{filename}/blog/2026-10-28-claude-code-csv-reproducible-analysis.rst>` · :link-flat:`four agents against ten models <{filename}/blog/2026-11-14-coding-agents-local-models-exo-cluster.rst>` · :link-flat:`local agents on a 24 GB Mac mini <{filename}/blog/2026-12-12-local-coding-agents-mac-mini-m4-pro.rst>`
 
 Codex, OpenAI's terminal coding agent, can use a local model, the mode is built in: ``codex --oss`` sends
 its requests to a model server on your machine instead of OpenAI's API. LM Studio and

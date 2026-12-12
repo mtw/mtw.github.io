@@ -3,8 +3,8 @@ Four coding agents against ten local models on an exo cluster
 
 :date: 2026-11-14
 :tags: AI; tools
-:category: howto
-:section: guides
+:category: benchmarks
+:section: benchmarks
 :bridge: tools
 :slug: coding-agents-local-models-exo-cluster
 :feedback: guide
@@ -18,7 +18,7 @@ Four coding agents against ten local models on an exo cluster
 
 .. container:: series-note
 
-   Local AI coding tools, a short series: :link-flat:`Claude Code with LM Studio <{filename}/blog/2026-04-17-run-claude-code-with-local-llm-macos-qwen3.rst>` · :link-flat:`Claude Code with Ollama <{filename}/blog/2026-09-24-run-claude-code-with-ollama.rst>` · :link-flat:`Codex CLI with a local model <{filename}/blog/2026-09-24-codex-cli-local-model-lm-studio-ollama.rst>` · :link-flat:`Claude Code for data analysis with a local model <{filename}/blog/2026-10-28-claude-code-csv-reproducible-analysis.rst>` · four agents against ten models (this post)
+   Local AI coding tools, a short series: :link-flat:`Claude Code with LM Studio <{filename}/blog/2026-04-17-run-claude-code-with-local-llm-macos-qwen3.rst>` · :link-flat:`Claude Code with Ollama <{filename}/blog/2026-09-24-run-claude-code-with-ollama.rst>` · :link-flat:`Codex CLI with a local model <{filename}/blog/2026-09-24-codex-cli-local-model-lm-studio-ollama.rst>` · :link-flat:`Claude Code for data analysis with a local model <{filename}/blog/2026-10-28-claude-code-csv-reproducible-analysis.rst>` · four agents against ten models (this post) · :link-flat:`local agents on a 24 GB Mac mini <{filename}/blog/2026-12-12-local-coding-agents-mac-mini-m4-pro.rst>`
 
 In the :link-flat:`Codex post <{filename}/blog/2026-09-24-codex-cli-local-model-lm-studio-ollama.rst>`
 of this series I wrote that Codex had taken a gemma model down on my exo cluster and
