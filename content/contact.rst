@@ -70,7 +70,7 @@ Contact
      <div class="card-stack">
        <div class="card-dark">
          <div class="eyebrow">My company</div>
-         <p>RNA Forecast is my company. It carries my independently led research, software development, training, and collaborations.</p>
+         <p>RNA Forecast is my research company. It carries my independently led research, software development, training, and collaborations.</p>
          <a class="btn-light" href="https://rnaforecast.com">RNA Forecast &rarr;</a>
        </div>
        <div class="card-panel">
