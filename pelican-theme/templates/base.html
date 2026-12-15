@@ -123,6 +123,7 @@
   {% endif %}
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><nav id="navigation" aria-label="Main">
   <div class="m-container">
     <div class="m-row">
@@ -175,7 +176,7 @@
     </div>
   </div>
 </nav></header>
-<main>
+<main id="content" tabindex="-1">
 {% block main %}{% endblock %}
 </main>
 {% if GOOGLE_ANALYTICS %}

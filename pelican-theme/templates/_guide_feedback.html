@@ -7,7 +7,7 @@
       <h2 id="feedback-head">Did this guide leave a question open?</h2>
       <p>If you came here with a question that the text did not answer, write it down below. A sentence is enough. I read every note and use them to extend the guides; an email address is only needed if you would like an answer.</p>
       <p class="form-sent" id="feedback-sent">Thank you, the note has arrived.</p>
-      <p class="form-error" id="feedback-error">The note was not sent: the text field was empty or the email address was not valid. Please check and send again.</p>
+      <p class="form-error" id="feedback-error" role="alert" tabindex="-1">The note was not sent: the text field was empty or the email address was not valid. Please check and send again.</p>
       <form class="site-form" method="post" action="https://forms.rnaforecast.com/mtw-guide-feedback">
         <input type="hidden" name="page" value="{{ SITEURL }}/{{ article.url }}">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">

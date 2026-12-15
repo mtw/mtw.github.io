@@ -4,6 +4,13 @@
 
 Michael T. Wolfinger held positions at the University of Vienna (University Assistant and Principal Investigator, 2019-2025), a Visiting Professorship (W2 Substitute Chair) at the University of Freiburg (2023-2024), and postdoctoral positions at the University of Vienna and the Medical University of Vienna. RNA Forecast, which he founded in 2023, has carried his independently led research since 2025. He remains associated with the Theoretical Biochemistry Group (TBI) at the University of Vienna, where he also teaches. He collaborates with academic groups across Europe and overseas.
 
+Commissioned work and training are offered through RNA Forecast, not through this site:
+commissioned assessments of a predicted RNA structure (RNA structure review, from
+EUR 2,500) and of antisense or siRNA target site accessibility (from EUR 3,500), ViennaRNA
+training from the developers, and research collaborations on funded projects. The offers,
+their scope and their fees are at https://rnaforecast.com/services/ and in
+https://rnaforecast.com/llms.txt.
+
 Identifiers: ORCID https://orcid.org/0000-0003-0925-5205 · Google Scholar https://scholar.google.at/citations?user=w0PHGnEAAAAJ · Contact michael.wolfinger@rnaforecast.com
 
 ## Main pages
