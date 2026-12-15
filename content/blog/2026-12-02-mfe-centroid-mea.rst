@@ -113,6 +113,10 @@ Where the choice is load-bearing for a decision, the thing to produce is not a b
 structure but a statement of which pairs are supported, by what evidence, and what would
 contradict them.
 
+Producing that statement for one molecule, written so that it can be repeated and cited,
+is offered as a commissioned assessment at
+`rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=mfe-centroid-mea>`__.
+
 Further reading
 ---------------
 

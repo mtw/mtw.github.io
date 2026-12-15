@@ -357,6 +357,10 @@ Deciding which experiment to run, and how far a constrained prediction can be tr
 covered in :link-flat:`ViennaRNA training from the developers <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`,
 which starts with two online cohorts in February 2027.
 
+Reconciling probing data with a prediction for one molecule, and writing down which
+helices the data support and which they leave open, is offered as a commissioned
+assessment at `rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=shape-probing>`__.
+
 Further reading
 ---------------
 

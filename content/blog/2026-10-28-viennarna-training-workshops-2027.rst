@@ -30,8 +30,8 @@ confidently can a predicted structure be interpreted, when is one structure suff
 and when should one consider alternative structures, the uncertainty of the model or
 additional experimental evidence?
 
-I am preparing ViennaRNA training from the developers through
-`RNA Forecast <https://rnaforecast.com/>`_, planned to begin in early 2027. An
+I teach ViennaRNA training from the developers through
+`RNA Forecast <https://rnaforecast.com/>`_, beginning in February 2027. An
 introduction on secondary structure and the Boltzmann ensemble comes first, and further
 courses follow that can be taken in any order. The training
 is for researchers who want to use ViennaRNA and RNA structure analysis in their own
@@ -101,17 +101,14 @@ what the analysis contributes to the next research step. Participants should lea
 say whether a prediction is worth acting on, with the commands they ran still in their
 shell history and a note of what the method cannot tell them.
 
-Waiting list
+Registration
 ------------
 
-The first course is planned for early 2027. Dates and formats are being worked out. If
-you would like to hear when it is announced, join the
-`ViennaRNA training waiting list at RNA Forecast <https://rnaforecast.com/training/#viennarna>`_.
-The form has a field for topics, example questions or workflows you would like to see
-covered, and these suggestions are welcome. Joining the list expresses interest only and
-does not commit you to anything, you will receive one email when the first dates are
-available.
+The base module, Folding and the ensemble, runs online over two afternoons, on 8 and 9
+February 2027 or on 18 and 19 February 2027, from 14:00 to 17:30 Vienna time. Each cohort
+takes at most four participants. The outline and the registration form are on the
+`training page at RNA Forecast <https://rnaforecast.com/training/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=viennarna&utm_content=workshops-post-registration>`_.
 
-RNA Forecast is also developing a format for
+RNA Forecast also offers
 `RNA structure reviews <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=workshops-post>`_,
 commissioned scientific assessments of a predicted structure before the experiment.

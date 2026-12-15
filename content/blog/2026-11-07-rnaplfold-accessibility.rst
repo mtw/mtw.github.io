@@ -230,6 +230,10 @@ Choosing a window and a span for a particular design problem is the kind of ques
 :link-flat:`ViennaRNA training from the developers <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`
 is built around. The first online cohorts run in February 2027.
 
+Running this over a whole candidate list, and reporting where each site sits against every
+other site of the same length in the transcript, is offered as a commissioned assessment at
+`rnaforecast.com/target-site-accessibility <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=accessibility&utm_content=rnaplfold-tutorial>`__.
+
 Further reading
 ---------------
 

@@ -347,6 +347,9 @@ Working through this material with the people who wrote the package is the subje
 :link-flat:`ViennaRNA training from the developers <{filename}/blog/2026-10-28-viennarna-training-workshops-2027.rst>`,
 which starts with two online cohorts in February 2027.
 
+Having that reading done for one molecule, against a defined question, is offered as a
+commissioned assessment at `rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=rnafold-tutorial>`__.
+
 Further reading
 ---------------
 
