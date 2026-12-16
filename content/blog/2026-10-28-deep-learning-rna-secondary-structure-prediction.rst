@@ -2,7 +2,7 @@ Deep learning for RNA secondary structure prediction
 ####################################################
 
 :date: 2026-10-28
-:modified: 2026-11-29
+:modified: 2026-12-17
 :tags: AI; ViennaRNA
 :category: background
 :section: essays
@@ -279,6 +279,10 @@ assembled, is the number that matters. It is usually much lower. None of this is
 argument against learning from data. The 2022 paper argued for testing architectures on
 synthetic data first and for benchmarks that separate memorization from generalization,
 and the developments since then point in the same direction.
+
+Reading a prediction well enough to know which parts of it the calculation supports is what
+we teach in `ViennaRNA training from the developers
+<https://rnaforecast.com/training/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=viennarna-training&utm_content=deep-learning-explainer>`__.
 
 Further reading
 ---------------
