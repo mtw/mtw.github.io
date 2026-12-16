@@ -2,7 +2,7 @@ Caveats to deep learning approaches to RNA secondary structure prediction
 #########################################################################
 
 :date: 2021-12-16
-:modified: 2026-10-28
+:modified: 2026-12-17
 :tags: ViennaRNA; AI
 :category: publications
 :doi: 10.3389/fbinf.2022.835422
@@ -34,6 +34,15 @@ Caveats to deep learning approaches to RNA secondary structure prediction
 .. role:: doi(link)
   :class: doi
 
+.. container:: series-note
+
+   Looking for the ViennaRNA citation? The package reference is
+   :link-flat:`ViennaRNA Package 2.0 <https://doi.org/10.1186/1748-7188-6-26>` (Lorenz,
+   Bernhart, Höner zu Siederdissen, Tafer, Flamm, Stadler and Hofacker, *Algorithms Mol.
+   Biol.* 6:26, 2011). Which paper to cite for which program, and the RNAfold, SHAPE and
+   RNAplfold tutorials, are on
+   :link-flat:`RNA secondary structure prediction <{filename}/rna-structure-prediction.rst>`.
+
 **In short:** deep learning predictors of RNA secondary structure can score well on standard benchmarks while learning little about folding. Trained on biased data they fail on structures outside the training distribution, and even on unbiased synthetic data several architectures do not recover basic structural constraints. Evaluate on family-level splits, and prefer methods that keep physical or comparative priors.
 
 A longer explanation of the evaluation problem, of what the synthetic data test showed and of what has changed in the field since is given in :link-flat:`AI for RNA structure prediction: what deep learning models learn <{filename}/blog/2026-10-28-deep-learning-rna-secondary-structure-prediction.rst>`.
@@ -64,6 +73,10 @@ on whether the evidence is robust, interpretable, and proportionate to
 the cost of the next step.
 
 Readers who arrive here from an AI angle may also want to look at some of my other work from the opposite direction. In :link-flat:`Predicting RNA structures from sequence and probing data <{filename}/blog/2016-07-01-Predicting_RNA_Structures_from_Sequence_and_Probing_Data.rst>`, I discuss how experimental structure probing can be integrated with computational prediction. In :link-flat:`Conserved RNA regulatory switches in living cells <{filename}/blog/2025-06-17-Conserved-RNA-Regulatory-Switches-in-Living-Cells.rst>`, the focus shifts to transcriptome-scale structural ensembles and experimentally anchored regulatory switches. If you are more interested in dynamic folding than static structure, :link-flat:`co-transcriptional RNA-ligand interaction dynamics <{filename}/blog/2018-07-01-Efficient_Computation_of_Cotranscriptional_RNA-Ligand_Interaction_Dynamics.rst>` shows the kind of mechanistic modeling that remains hard to replace with black-box prediction alone.
+
+The thermodynamic model this paper measures against, the ensemble it computes and how to
+read a prediction from it are what we teach in `ViennaRNA training from the developers
+<https://rnaforecast.com/training/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=viennarna-training&utm_content=caveats>`__.
 
 .. frame:: Abstract
 
