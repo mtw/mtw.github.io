@@ -45,9 +45,9 @@ Manuscripts under review
 Peer-reviewed journal / conference articles and book chapters
 =============================================================
 
-.. _year2026:
+.. _year2027:
 
-`2026`_
+`2027`_
 -------
 
 .. container:: m-container-inflatable
@@ -56,11 +56,18 @@ Peer-reviewed journal / conference articles and book chapters
 
     .. container::  m-col-t-8
 
-      | 57. :strong:`Identification of a region within the 5′ UTR of Interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders`
+      | 57. :strong:`Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders`
       | Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, :ul:`Michael T. Wolfinger`, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
-      | *iScience* (2026), in press
-      | :label-flat-info:`Journal article`
+      | *iScience* 30(1):118564 (2027)
+      | :doi:`doi:10.1016/j.isci.2026.118564 <https://doi.org/10.1016/j.isci.2026.118564>` | :label-flat-info:`Journal article`
 
+
+.. _year2026:
+
+`2026`_
+-------
+
+.. container:: m-container-inflatable
 
   .. container:: m-row
 
