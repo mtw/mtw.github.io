@@ -3,7 +3,7 @@ Finding a druggable structure in the 5′ UTR of IL-2 mRNA
 
 :date: 2027-01-18
 :status: draft
-:tags: RNA structure prediction; RNA-protein interaction; ViennaRNA
+:tags: RNA structure prediction; antisense oligonucleotide; RNA-targeted small molecules; RNA-protein interaction; ViennaRNA
 :category: publications
 :doi: 10.1016/j.isci.2026.118564
 :paper_title: Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders
@@ -13,8 +13,8 @@ Finding a druggable structure in the 5′ UTR of IL-2 mRNA
 :paper_authors: Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, Michael T. Wolfinger, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
 :slug: druggable-structure-il2-5utr
 :summary: A three way junction in the 5′ untranslated region of interleukin-2 mRNA, identified computationally and then probed by SHAPE in vitro and in activated T cells. It binds ZRANB2, carries a cryptic splice site, and an antisense oligonucleotide against it lowers IL-2 secretion by 30 to 40 per cent.
-:title: A druggable RNA structure in the IL-2 5′ UTR
-:description: A three way junction in the IL-2 5′ UTR supported by SHAPE probing, bound by a ZRANB2 fragment, and responsive to an antisense oligonucleotide in activated T cells.
+:title: Druggable RNA structure in the IL-2 5′ UTR
+:description: A druggable three way junction in the IL-2 5′ UTR, found by RNA structure prediction and SHAPE probing, then targeted with an antisense oligo.
 
 .. role:: link-flat-strong(link)
   :class: m-flat m-text m-strong
@@ -34,8 +34,8 @@ have clinical uses. This paper asks whether the messenger RNA itself carries a s
 distinct enough to be targeted, and goes at it by picking a candidate computationally and
 then probing it.
 
-The computational prediction
-============================
+Predicting a druggable RNA structure from sequence
+==================================================
 
 The region was picked out computationally. RNAFragFinder was used to find
 base pairs that are reported consistently across prediction algorithms and stay stable across
@@ -51,16 +51,16 @@ Z-score of −2.19, so the region has a lower predicted free energy than random 
 same length and composition. The authors read that as consistent with a structure that has
 been maintained, which is an interpretation rather than a measurement of selection.
 
-Two checks on how unusual it is
-===============================
+Two checks on how unusual the structure is
+==========================================
 
 Alignment across vertebrates put the element in humans and primates, with compensatory
 mutations that preserve the structure, and not in most other vertebrates, whose IL-2 5′ UTRs
 are considerably shorter. Only 20 of the 158 aligned sequences were curated RefSeq
 transcripts, and of those only the human one carried the region, so the comparison leans on
-computational gene models. That cuts both ways. It supports the structure
-being real and maintained. It also means mice do not have it, which matters for anyone
-planning preclinical work on this target in the standard autoimmune disease model.
+computational gene models. The compensatory substitutions are consistent with maintenance of the proposed structure.
+The annotated mouse IL-2 transcript lacks the region, which matters for preclinical work in
+mouse models of autoimmune disease.
 
 The second check asked whether anything else in the transcriptome looks like it. SHAPEWarp
 found no comparable reactivity signature in the HEK293 transcriptome, and covariance models
@@ -68,8 +68,8 @@ built with Infernal found no structurally similar motif in the human transcripto
 search says how selectively a molecule would bind the region in a cell, since a ligand could
 recognise a smaller motif or a conformation these searches do not represent.
 
-Then the experiment
-===================
+SHAPE probing in vitro and in cells
+===================================
 
 SHAPE mutational profiling was run on the 1,029 nucleotide transcript in vitro, and in
 Jurkat cells on nucleotides 1 to 714, which is as far as the transcript could be amplified.
@@ -92,77 +92,81 @@ which measures how far the model agrees with that structure rather than resolvin
 directly. The resolution does not allow atomic interpretation. The model is one of several
 conformations consistent with the density, which the paper says plainly.
 
-What the structure does
-=======================
+What the three way junction does
+================================
 
-Three results make it functional rather than merely present.
+Three results speak to what the junction does.
 
 A 13-mer antisense oligonucleotide of DNA interspaced with locked nucleic acid analogues,
 complementary to nucleotides 150 to 162 inside the junction, reduced IL-2 secretion by 30 to
 40 per cent in activated Jurkat cells. A pool of four IL-2 siRNAs, used as a positive control
 and designed to lower IL-2 mRNA overall, reached 60 per cent. The experiment does not isolate
 which interaction or structural change produced the drop. The groups are also small, at two
-replicates for the mock and siRNA conditions and four for the oligonucleotide. It is worth
-noting that the authors treat the partial effect as the point rather than as a shortfall,
-since complete suppression of IL-2 would damage adaptive immunity, and they argue a 30 to 40
-per cent reduction is what an autoimmune indication actually wants.
+replicates for the mock and siRNA conditions and four for the oligonucleotide. The authors read
+the partial effect as the useful one, on the grounds that complete suppression of IL-2 would
+damage adaptive immunity. What degree of modulation would help a patient is not something
+this experiment establishes.
 
 A pull-down with mass spectrometry identified zinc finger Ran-binding domain-containing
-protein 2 as the strongest hit, together with U2AF1 and U2AF2, which recognise the 3′ splice
-site and recruit U2 snRNP at the start of spliceosome assembly. ZRANB2 recognises an AGGUAA(Nx)AGGUAA motif resembling a 5′
+protein 2 as the strongest hit, together with U2AF1 and U2AF2, which act in 3′ splice
+site recognition and early spliceosome assembly. ZRANB2 recognises an AGGUAA(Nx)AGGUAA motif resembling a 5′
 splice site, and that motif overlaps the positions where probing showed lower reactivity in
 cells than in vitro, which is consistent with a protein sitting there without identifying
 ZRANB2 as the cause. Microscale thermophoresis gave a dissociation constant of 937 nM for the
 ZRANB2 F1F2 fragment rather than the full-length protein, with no specific interaction
 detected for an HIV-1 TAR control, again on two replicates.
 
-The junction also harbours a cryptic 5′ splice site, found by RT-qPCR and Sanger sequencing
-in Jurkat cells and in primary T cells. The predominant product of that splicing removes the
+The junction also harbours a cryptic 5′ splice site, identified by RT-PCR and Sanger
+sequencing of the products in Jurkat cells and in primary T cells. The predominant product of that splicing removes the
 junction itself along with the start codon and the signal peptide coding sequence, so the
 event does more than trim the untranslated region.
 
-The small molecules did not follow
-==================================
+The small molecule screen did not validate
+==========================================
 
-This is the part a reader planning similar work should not skip. The 3WJ was put through a
-DNA-encoded library screen, twenty compounds were resynthesised off-DNA, and one of them,
-OAT-6553, lowered IL-2 mRNA and protein in primary human T cells and in Jurkat cells. Binding
-of that compound to the 3WJ could not be reliably demonstrated by surface plasmon resonance,
-microscale thermophoresis or isothermal titration calorimetry. The cellular activity is
-therefore not tied to the RNA target. The paper says so in its limitations rather than
-burying it. The authors make a fair point in passing, which is that reporting the negative
-result is itself useful, because biophysical assays for small molecule binding to structured
-RNA are not yet a settled methodology.
+This is the part a reader planning similar work should not skip. The authors screened the
+3WJ against a DNA-encoded library and selected twenty compounds for off-DNA resynthesis. One
+of them, OAT-6553, lowered IL-2 mRNA and protein in primary human T cells and in Jurkat
+cells. Binding of that compound to the 3WJ could not be reliably demonstrated by surface
+plasmon resonance, microscale thermophoresis or isothermal titration calorimetry, so the
+cellular activity is not tied to the RNA target. The authors note how hard it remains to
+build reliable biophysical assays for small molecule binding to structured RNA.
 
-Why this one is worth reading
-=============================
+What this means for RNA-targeted drug discovery
+===============================================
 
 The useful part is how far a computational selection got. A region picked on thermodynamic
 and comparative grounds landed on a stretch of low SHAPE reactivity and low Shannon entropy,
 kept a similar reactivity profile when probed outside its context, and turned out to bind a
-protein and to carry a splice site. That is a good deal more than a prediction usually
-survives. The paper does not document whether the pairing pattern was fixed before the
-probing, so the agreement is worth reporting as agreement and not as a prospective test.
+protein and to carry a cryptic splice site. The paper does not document whether the pairing
+pattern was fixed before the probing, so the agreement is worth reporting as agreement and
+not as a prospective test.
 
 The limits deserve the same plainness. Direct binding of the small molecules could not be
 confirmed, the antisense effect is partial and its mechanism is not pinned to the junction,
-the probing in cells covered only the first two thirds of the transcript, the three
-dimensional model sits at 8.87 Å, and mice do not carry the element at all, which complicates
-the obvious preclinical path. What the work establishes is a structured, conserved and
+the probing in cells covered only the first two thirds of the transcript, the cryo-EM map
+has a resolution of 8.87 Å, and mice do not carry the element at all, which complicates the
+obvious preclinical path. What the work establishes is a structured, conserved and
 functional region, and a case for treating it as a target, rather than a validated one.
 
 .. figure:: {static}/files/figures/nowacka-2027-il2-5utr-3wj.webp
    :alt: Model of ZRANB2 bound to the three way junction in the IL-2 5′ UTR, with an antisense oligonucleotide directed against the same region
    :figclass: m-figure m-flat
 
-   The proposed model, in which ZRANB2 binds the three way junction in the IL-2 5′ UTR and an
-   antisense oligonucleotide directed against the region lowers IL-2 synthesis. The two were
-   measured in separate experiments and the causal link between them is not established.
-   Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
+The authors' model, in which ZRANB2 binds the three way junction in the IL-2 5′ UTR and
+   an antisense oligonucleotide directed against the region lowers IL-2 synthesis. What the
+   experiments measured was IL-2 secreted by activated Jurkat cells, and the binding and the
+   oligonucleotide were tested separately, so the causal link the schematic draws is proposed
+   rather than shown. Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
 
-How the accessibility question is set up before an oligonucleotide is designed, and why a
-predicted structure has to be checked rather than trusted, is the subject of
+Designing an antisense oligonucleotide against a structured target runs into the same
+question this paper does, which is whether the site is open in the folded transcript at all.
+How that accessibility is computed before an oligonucleotide is ordered, and why a predicted
+structure has to be checked rather than trusted, is the subject of
 :link-flat:`RNAplfold and target site accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
+What structure prediction can and cannot settle for an RNA-protein complex of this kind is
+covered in
+:link-flat:`What AI can and cannot do for RNA structure and RNA-protein modeling <{filename}/blog/2025-02-01-What-AI-Can-and-Cannot-Do-for-RNA-Structure-and-RNA-Protein-Modeling.rst>`.
 
 .. frame:: Abstract
 
