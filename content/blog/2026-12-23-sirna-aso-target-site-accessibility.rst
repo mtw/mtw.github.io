@@ -1,9 +1,8 @@
 Choosing siRNA and ASO target sites from the folded transcript
 ##############################################################
 
-:date: 2027-01-07
-:status: draft
-:tags: ViennaRNA; RNA structure prediction; antisense oligonucleotide design; siRNA design; RNAplfold
+:date: 2026-12-23
+:tags: ViennaRNA; RNA structure prediction; antisense oligonucleotide; siRNA design
 :category: howto
 :section: guides
 :bridge: rna
@@ -31,28 +30,13 @@ The TTR mRNA used for the calculation
 
 Human transthyretin mRNA, RefSeq NM_000371.4, has 616 nucleotides. The CDS runs from 27 to 470, leaving nt 1–26 and 471–616 in the annotated untranslated regions. Patisiran and vutrisiran are approved siRNA drugs against TTR, and inotersen is an approved antisense oligonucleotide against the same transcript. Patisiran targets a sequence in the 3′ UTR. The calculation below uses the reference sequence, not the chemically modified drug strands.
 
-.. code-block:: bash
-
-   efetch -db nuccore -id NM_000371.4 -format fasta > ttr.fa
-   sed '1c\>TTR' ttr.fa > ttr_named.fa
-   mv ttr_named.fa ttr.fa
-   RNAplfold --version
-   RNAup --version
-
-The header is shortened so that the probability file is called `TTR_lunp`. If Entrez Direct is unavailable, the same versioned FASTA can be downloaded from `NCBI <https://www.ncbi.nlm.nih.gov/nuccore/NM_000371.4?report=fasta>` and saved as `ttr.fa`.
 
 RNAplfold estimates the probability that a whole target site is open
 --------------------------------------------------------------------
 
 :link-flat:`RNAplfold <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` averages local partition function calculations over windows along the sequence. The probability for a 19-mer is the probability that all nineteen positions are unpaired together. Multiplying nineteen single nucleotide probabilities would discard their dependence on the same fold.
 
-.. code-block:: bash
-
-   RNAplfold -W 240 -L 120 -u 21 < ttr.fa
-
-The window is 240 nt and the maximum base pair span is 120 nt. These settings follow the local folding approach of `Lange et al. <https://doi.org/10.1093/nar/gks181>` (2012). They define the model used here and should accompany any reported probability. A different span can admit different pairs. The window is deliberately larger than the span to reduce boundary effects.
-
-The `-u 21` option reports unpaired stretches up to 21 nt in `TTR_lunp`. Row `i` and column length `l` give the probability that nt `i-l+1` through `i` are unpaired. For a site starting at `s`, read row `s+18` for a 19-mer. The first rows lack values for stretches that would extend before the transcript.
+Everything below uses RNAplfold with a window of 240 nt and a maximum base pair span of 120 nt, reporting unpaired stretches up to 21 nt, following the local folding approach of `Lange et al. <https://doi.org/10.1093/nar/gks181>`__ (2012). A different span admits different pairs, so the settings belong with any reported probability. How the calculation is run, and how the probability file is read, is the subject of the :link-flat:`RNAplfold tutorial <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
 
 How far the 19-mer accessibility ranks spread
 ---------------------------------------------
@@ -94,7 +78,7 @@ The filter keeps 45 of 598 sites. Here is where they fall when all sites are ran
 
 Across the 598 sites the correlation between GC content and log10 accessibility is −0.42. Six of the twenty sites with the lowest GC content reach the most accessible fifth. GC content alone explains under a fifth of the variation in log accessibility in this example. The filter and the accessibility calculation answer different questions.
 
-The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>` (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model.
+The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>`__ (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model.
 
 Why folding the CDS alone changes ASO target accessibility
 ----------------------------------------------------------
@@ -118,16 +102,9 @@ Use the complete annotated transcript where possible. If only a fragment is avai
 RNAup adds the cost of binding an oligonucleotide
 -------------------------------------------------
 
-Opening a site costs free energy. Duplex formation can compensate for that cost. RNAup estimates the interaction using the approach of `Mückstein et al. <https://doi.org/10.1093/bioinformatics/btl024>` (2006). With `-b` it includes the opening contributions of both RNAs. The default RNA parameters describe RNA:RNA interactions, so the gapmer caveat below matters when interpreting the totals.
+Opening a site costs free energy. Duplex formation can compensate for that cost. RNAup estimates the interaction using the approach of `Mückstein et al. <https://doi.org/10.1093/bioinformatics/btl024>`__ (2006). With `-b` it includes the opening contributions of both RNAs. The default RNA parameters describe RNA:RNA interactions, so the gapmer caveat below matters when interpreting the totals.
 
-The script below writes `target_and_guide.fa` with the full TTR sequence followed by reverse complements of twelve selected 19-mer sites. The sites are a comparison panel, including candidates that fail the sequence filter. They are not an exhaustive set of sites above the accessibility threshold.
-
-.. code-block:: bash
-
-   python3 scan.py
-   RNAup -b -o --interaction_first -w 25 < target_and_guide.fa > up.txt
-
-Save the Python code at the end of this post as `scan.py` before running these commands. RNAup can report a shorter optimal interaction within a proposed site. The coordinates in the table name the designed 19-mers, and the energies are those of the predicted interactions. Energies are in kcal/mol.
+The panel below is twelve 19-mer sites with their reverse complements as guides, run through RNAup with `-b -o --interaction_first -w 25`. The sites are a comparison panel, including candidates that fail the sequence filter, rather than an exhaustive set of sites above the accessibility threshold. RNAup can report a shorter optimal interaction within a proposed site, so the coordinates name the designed 19-mers while the energies are those of the predicted interactions. Energies are in kcal/mol.
 
 .. code-block:: text
 
@@ -183,96 +160,4 @@ For survivors, inspect the RNAup interaction coordinates and energy components. 
    .. frame:: Accessibility assessment
 
       For a commissioned assessment of binding site accessibility in gapmer, ASO or siRNA design, RNA Forecast describes the scope of its
-      `target site accessibility assessment <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=aso-accessibility&utm_content=sirna-aso-target-sites>`.
-
-Reproducing the TTR site comparisons
-------------------------------------
-
-Save the following as `scan.py` in the directory containing `ttr.fa`. It uses the same default model settings as the local folding command. The matrix returned by the Python binding is indexed by the start position in this script's helper, which explicitly converts from the transcript coordinates used above. The selected RNAup panel is written in the order shown in the energy table.
-
-.. code-block:: python
-
-   from pathlib import Path
-   import math
-   import statistics as stats
-   import RNA
-
-   assert RNA.__version__ == "2.8.0"
-   seq = "".join(
-       line.strip() for line in Path("ttr.fa").read_text().splitlines()
-       if line.strip() and not line.startswith(">")
-   ).upper().replace("T", "U")
-   assert len(seq) == 616 and set(seq) <= set("ACGU")
-
-   def revcomp(s):
-       return s.translate(str.maketrans("ACGU", "UGCA"))[::-1]
-
-   def accessibility(s, length):
-       # pfl_fold_up returns probabilities indexed by end position.
-       matrix = RNA.pfl_fold_up(s, 21, 240, 120)
-       return [matrix[start + length - 1][length]
-               for start in range(1, len(s) - length + 2)]
-
-   p = accessibility(seq, 19)
-   starts = range(1, len(p) + 1)
-   sites = {i: seq[i-1:i+18] for i in starts}
-   gc = {i: 100 * sum(b in "GC" for b in sites[i]) / 19
-         for i in starts}
-   ordered = sorted(starts, key=lambda i: -p[i-1])
-   rank = {i: r for r, i in enumerate(ordered, 1)}
-   for cutoff in (0.1, 0.01, 0.001):
-       print("threshold", cutoff, sum(v >= cutoff for v in p))
-   print("median", stats.median(p))
-   print("range ratio", max(p) / min(p))
-
-   def passes(i):
-       guide = revcomp(sites[i])
-       return (30 <= gc[i] <= 52
-               and not any(b * 4 in guide for b in "ACGU")
-               and guide[0] in "AU" and guide[-1] in "GC")
-
-   kept = [i for i in starts if passes(i)]
-   print("kept", len(kept))
-   print("median rank", stats.median(rank[i] for i in kept))
-   print("lower half", sum(rank[i] > 299 for i in kept))
-   print("top 20 kept", sum(rank[i] <= 20 for i in kept))
-   print("GC/log(p) correlation",
-         stats.correlation([gc[i] for i in starts],
-                           [math.log10(v) for v in p]))
-   low_gc = sorted(starts, key=lambda i: gc[i])[:20]
-   print("lowest GC in top fifth", sum(rank[i] <= 119 for i in low_gc))
-
-   for begin, end in ((27, 470), (471, 616)):
-       sub = accessibility(seq[begin-1:end], 19)
-       order = sorted(range(len(sub)), key=lambda j: -sub[j])
-       mapped = [begin + j for j in order[:20]]
-       print("overlap", begin, len(set(mapped) & set(ordered[:20])))
-       if begin == 27:
-           for j in (0, 1, 2, 3, 4, 6):
-               pos = begin + order[j]
-               print(j + 1, pos, round(sub[order[j]], 4),
-                     round(p[pos-1], 4),
-                     round(sub[order[j]] / p[pos-1], 1))
-
-   for length in (16, 18, 20):
-       values = accessibility(seq, length)
-       print("length", length, "best", round(max(values), 4),
-             "count >= 0.01", sum(v >= 0.01 for v in values))
-
-   panel = [424, 399, 34, 334, 367, 121, 583, 275, 2, 512, 537, 301]
-   with open("target_and_guide.fa", "w") as out:
-       out.write(">TTR\n" + seq + "\n")
-       for i in panel:
-           out.write(f">guide_{i}\n{revcomp(sites[i])}\n")
-           print(i, "GC", round(gc[i], 1), "p", round(p[i-1], 4),
-                 "rank", rank[i])
-
-Further reading
----------------
-
-- :link-flat:`RNAplfold tutorial: accessibility and opening energy on long RNAs <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`, the parameters and the `_lunp` file.
-- :link-flat:`RNA secondary structure prediction <{filename}/rna-structure-prediction.rst>`, the ensemble model and its assumptions.
-- Mückstein U, Tafer H, Hackermüller J, Bernhart SH, Stadler PF, Hofacker IL. Thermodynamics of RNA–RNA binding. *Bioinformatics* 22:1177–82 (2006). doi:10.1093/bioinformatics/btl024.
-- Lange SJ, Maticzka D, Möhl M, Gagnon JN, Brown CM, Backofen R. Global or local? Predicting secondary structure and accessibility in mRNAs. *Nucleic Acids Res.* 40:5215–26 (2012). doi:10.1093/nar/gks181.
-- Tafer H, Ameres SL, Obernosterer G, Gebeshuber CA, Schroeder R, Martinez J, Hofacker IL. The impact of target site accessibility on the design of effective siRNAs. *Nat Biotechnol* 26:578–83 (2008). doi:10.1038/nbt1404.
-
+      `target site accessibility assessment <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=aso-accessibility&utm_content=sirna-aso-target-sites>`__.

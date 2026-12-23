@@ -42,6 +42,10 @@ INTENDED_ADDITIONS = {
     "https://michaelwolfinger.com/blog/2026/viennarna-2-8-0/",
     "https://michaelwolfinger.com/blog/2026/coding-agents-local-models-exo-cluster/",
     "https://michaelwolfinger.com/blog/2026/what-a-wrong-rna-structure-costs/",
+    "https://michaelwolfinger.com/blog/2026/sirna-aso-target-site-accessibility/",
+    "https://michaelwolfinger.com/blog/2026/druggable-structure-il2-5utr/",
+    "https://michaelwolfinger.com/blog/tag/antisense-oligonucleotide.html",
+    "https://michaelwolfinger.com/blog/tag/sirna-design.html",
 }
 
 

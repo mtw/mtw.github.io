@@ -1,9 +1,8 @@
 Finding a candidate druggable structure in the IL-2 5′ UTR
 ##########################################################
 
-:date: 2027-01-18
-:status: draft
-:tags: RNA structure prediction; antisense oligonucleotide; RNA-targeted small molecules; RNA-protein interaction; ViennaRNA
+:date: 2026-12-23
+:tags: RNA structure prediction; antisense oligonucleotide; RNA-protein interaction; ViennaRNA
 :category: publications
 :doi: 10.1016/j.isci.2026.118564
 :paper_title: Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders
