@@ -13,8 +13,8 @@ Finding a druggable structure in the 5′ UTR of IL-2 mRNA
 :paper_authors: Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, Michael T. Wolfinger, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
 :slug: druggable-structure-il2-5utr
 :summary: A three way junction in the 5′ untranslated region of interleukin-2 mRNA, identified computationally and then probed by SHAPE in vitro and in activated T cells. It binds ZRANB2, carries a cryptic splice site, and an antisense oligonucleotide against it lowers IL-2 secretion by 30 to 40 per cent.
-:title: Druggable RNA structure in the IL-2 5′ UTR
-:description: A druggable three way junction in the IL-2 5′ UTR, found by RNA structure prediction and SHAPE probing, then targeted with an antisense oligo.
+:title: RNA structure and antisense targeting of the IL-2 5′ UTR
+:description: RNA structure prediction and SHAPE probing identify a three way junction in the IL-2 5′ UTR, targeted with an antisense oligonucleotide.
 
 .. role:: link-flat-strong(link)
   :class: m-flat m-text m-strong
@@ -31,8 +31,8 @@ Finding a druggable structure in the 5′ UTR of IL-2 mRNA
 Interleukin-2 is a well studied target. It has been worked on for fifty years, it sits at the
 centre of how regulatory and effector T cells are balanced, and both raising and lowering it
 have clinical uses. This paper asks whether the messenger RNA itself carries a structure
-distinct enough to be targeted, and goes at it by picking a candidate computationally and
-then probing it.
+distinct enough to be targeted, and characterises a candidate in the 5′ UTR with structure
+prediction and SHAPE probing.
 
 Predicting a druggable RNA structure from sequence
 ==================================================
@@ -142,31 +142,30 @@ protein and to carry a cryptic splice site. The paper does not document whether 
 pattern was fixed before the probing, so the agreement is worth reporting as agreement and
 not as a prospective test.
 
-The limits deserve the same plainness. Direct binding of the small molecules could not be
-confirmed, the antisense effect is partial and its mechanism is not pinned to the junction,
+The limits deserve the same plainness. Direct binding of OAT-6553 to the 3WJ could not be
+reliably confirmed, the antisense effect is partial and its mechanism is not pinned to the junction,
 the probing in cells covered only the first two thirds of the transcript, the cryo-EM map
-has a resolution of 8.87 Å, and mice do not carry the element at all, which complicates the
-obvious preclinical path. What the work establishes is a structured, conserved and
+has a resolution of 8.87 Å, and the annotated mouse IL-2 transcript lacks the element,
+which complicates the obvious preclinical path. What the work establishes is a structured, conserved and
 functional region, and a case for treating it as a target, rather than a validated one.
 
 .. figure:: {static}/files/figures/nowacka-2027-il2-5utr-3wj.webp
    :alt: Model of ZRANB2 bound to the three way junction in the IL-2 5′ UTR, with an antisense oligonucleotide directed against the same region
    :figclass: m-figure m-flat
 
-The authors' model, in which ZRANB2 binds the three way junction in the IL-2 5′ UTR and
-   an antisense oligonucleotide directed against the region lowers IL-2 synthesis. What the
-   experiments measured was IL-2 secreted by activated Jurkat cells, and the binding and the
-   oligonucleotide were tested separately, so the causal link the schematic draws is proposed
-   rather than shown. Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
+   The authors' model of ZRANB2 bound to the three way junction in the IL-2 5′ UTR. In
+   separate experiments, an antisense oligonucleotide directed against the region reduced
+   IL-2 secretion from activated Jurkat cells. The displacement of ZRANB2 that the schematic
+   draws was not itself tested. Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
 
 Designing an antisense oligonucleotide against a structured target runs into the same
 question this paper does, which is whether the site is open in the folded transcript at all.
 How that accessibility is computed before an oligonucleotide is ordered, and why a predicted
 structure has to be checked rather than trusted, is the subject of
 :link-flat:`RNAplfold and target site accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
-What structure prediction can and cannot settle for an RNA-protein complex of this kind is
-covered in
-:link-flat:`What AI can and cannot do for RNA structure and RNA-protein modeling <{filename}/blog/2025-02-01-What-AI-Can-and-Cannot-Do-for-RNA-Structure-and-RNA-Protein-Modeling.rst>`.
+How SHAPE reactivities are folded into a prediction as constraints, which is what produced
+the secondary structure in this paper, is covered in
+:link-flat:`Using SHAPE probing data in RNA structure prediction <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>`.
 
 .. frame:: Abstract
 
