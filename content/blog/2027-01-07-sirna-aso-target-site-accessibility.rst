@@ -1,5 +1,5 @@
-siRNA and ASO design: target site accessibility
-###############################################
+Choosing siRNA and ASO target sites from the folded transcript
+##############################################################
 
 :date: 2027-01-07
 :status: draft
@@ -29,7 +29,7 @@ The commands use ViennaRNA 2.8.0. The Python examples require its `RNA` bindings
 The TTR mRNA used for the calculation
 -------------------------------------
 
-Human transthyretin mRNA, RefSeq NM_000371.4, has 616 nucleotides. The CDS runs from 27 to 470, leaving nt 1–26 and 471–616 in the annotated untranslated regions. Patisiran and vutrisiran are approved siRNA drugs against TTR; inotersen is an approved antisense oligonucleotide against the same transcript. Patisiran targets a sequence in the 3′ UTR. The calculation below uses the reference sequence, not the chemically modified drug strands.
+Human transthyretin mRNA, RefSeq NM_000371.4, has 616 nucleotides. The CDS runs from 27 to 470, leaving nt 1–26 and 471–616 in the annotated untranslated regions. Patisiran and vutrisiran are approved siRNA drugs against TTR, and inotersen is an approved antisense oligonucleotide against the same transcript. Patisiran targets a sequence in the 3′ UTR. The calculation below uses the reference sequence, not the chemically modified drug strands.
 
 .. code-block:: bash
 
@@ -50,7 +50,7 @@ RNAplfold estimates the probability that a whole target site is open
 
    RNAplfold -W 240 -L 120 -u 21 < ttr.fa
 
-The window is 240 nt and the maximum base pair span is 120 nt. These settings follow the local folding approach of `Lange et al. <https://doi.org/10.1093/nar/gks181>` (2012); they define the model used here and should accompany any reported probability. A different span can admit different pairs. The window is deliberately larger than the span to reduce boundary effects.
+The window is 240 nt and the maximum base pair span is 120 nt. These settings follow the local folding approach of `Lange et al. <https://doi.org/10.1093/nar/gks181>` (2012). They define the model used here and should accompany any reported probability. A different span can admit different pairs. The window is deliberately larger than the span to reduce boundary effects.
 
 The `-u 21` option reports unpaired stretches up to 21 nt in `TTR_lunp`. Row `i` and column length `l` give the probability that nt `i-l+1` through `i` are unpaired. For a site starting at `s`, read row `s+18` for a 19-mer. The first rows lack values for stretches that would extend before the transcript.
 
@@ -113,12 +113,12 @@ A project may have the CDS in a file and little else. Folding nt 27–470 on its
 
 The six sites shown appear about four to seven times more open in the isolated CDS. Only seven of its twenty highest ranked sites are in the top twenty of the full transcript. For the isolated 3′ UTR the overlap is five of twenty. These comparisons use transcript coordinates after mapping the shorter sequences back to the reference.
 
-Use the complete annotated transcript where possible. If only a fragment is available, report its boundaries and avoid interpreting the first and last windows as though the missing sequence were present. An annotated transcript end is a biological boundary for that isoform; an arbitrary cut in a CDS is not.
+Use the complete annotated transcript where possible. If only a fragment is available, report its boundaries and avoid interpreting the first and last windows as though the missing sequence were present. An annotated transcript end is a biological boundary for that isoform. An arbitrary cut in a CDS is not.
 
 RNAup adds the cost of binding an oligonucleotide
 -------------------------------------------------
 
-Opening a site costs free energy. Duplex formation can compensate for that cost. RNAup estimates the interaction using the approach of `Mückstein et al. <https://doi.org/10.1093/bioinformatics/btl024>` (2006). With `-b` it includes the opening contributions of both RNAs. The default RNA parameters describe RNA:RNA interactions; the gapmer caveat below matters when interpreting the totals.
+Opening a site costs free energy. Duplex formation can compensate for that cost. RNAup estimates the interaction using the approach of `Mückstein et al. <https://doi.org/10.1093/bioinformatics/btl024>` (2006). With `-b` it includes the opening contributions of both RNAs. The default RNA parameters describe RNA:RNA interactions, so the gapmer caveat below matters when interpreting the totals.
 
 The script below writes `target_and_guide.fa` with the full TTR sequence followed by reverse complements of twelve selected 19-mer sites. The sites are a comparison panel, including candidates that fail the sequence filter. They are not an exhaustive set of sites above the accessibility threshold.
 
@@ -145,7 +145,7 @@ Save the Python code at the end of this post as `scan.py` before running these c
      537-555     3' UTR   26.3    0.0225    -19.87   -24.51      4.08         12
      301-319     CDS      26.3    0.0193    -19.48   -26.01      4.81         14
 
-The opening column is the target contribution. The total also includes the guide opening contribution printed by RNAup, with rounding in the displayed values. For 424–442 it is 0.07 kcal/mol; for 399–417 it is about 1.73. The latter site ranks sixtieth by full-site accessibility and second by total energy in this panel. Its 63.2 per cent GC would exclude it under the sequence filter above.
+The opening column is the target contribution. The total also includes the guide opening contribution printed by RNAup, with rounding in the displayed values. For 424–442 it is 0.07 kcal/mol, and for 399–417 it is about 1.73. The latter site ranks sixtieth by full-site accessibility and second by total energy in this panel. Its 63.2 per cent GC would exclude it under the sequence filter above.
 
 For 537–555 the full-transcript accessibility rank is 12. It is fourth by accessibility and eleventh by total energy in the panel. Its low GC limits the predicted duplex gain. Even 493–511, the least accessible site, gives an RNAup total of −27.16 kcal/mol with the specified guide. A favourable total alone does not establish that the site can be reached on the timescale of an experiment.
 
@@ -188,7 +188,7 @@ For survivors, inspect the RNAup interaction coordinates and energy components. 
 Reproducing the TTR site comparisons
 ------------------------------------
 
-Save the following as `scan.py` in the directory containing `ttr.fa`. It uses the same default model settings as the local folding command. The matrix returned by the Python binding is indexed by the start position in this script's helper; the helper explicitly converts from the transcript coordinates used above. The selected RNAup panel is written in the order shown in the energy table.
+Save the following as `scan.py` in the directory containing `ttr.fa`. It uses the same default model settings as the local folding command. The matrix returned by the Python binding is indexed by the start position in this script's helper, which explicitly converts from the transcript coordinates used above. The selected RNAup panel is written in the order shown in the energy table.
 
 .. code-block:: python
 
