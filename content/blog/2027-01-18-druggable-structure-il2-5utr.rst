@@ -1,5 +1,5 @@
-Finding a druggable structure in the 5′ UTR of IL-2 mRNA
-########################################################
+Finding a candidate druggable structure in the IL-2 5′ UTR
+##########################################################
 
 :date: 2027-01-18
 :status: draft
@@ -12,7 +12,7 @@ Finding a druggable structure in the 5′ UTR of IL-2 mRNA
 :paper_license: CC BY 4.0
 :paper_authors: Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, Michael T. Wolfinger, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
 :slug: druggable-structure-il2-5utr
-:summary: A three way junction in the 5′ untranslated region of interleukin-2 mRNA, identified computationally and then probed by SHAPE in vitro and in activated T cells. It binds ZRANB2, carries a cryptic splice site, and an antisense oligonucleotide against it lowers IL-2 secretion by 30 to 40 per cent.
+:summary: A three way junction in the 5′ untranslated region of interleukin-2 mRNA, identified computationally and then probed by SHAPE in vitro and in activated T cells. It binds ZRANB2 in vitro, carries a cryptic splice site, and an antisense oligonucleotide against it lowers IL-2 secretion by 30 to 40 per cent.
 :title: RNA structure and antisense targeting of the IL-2 5′ UTR
 :description: RNA structure prediction and SHAPE probing identify a three way junction in the IL-2 5′ UTR, targeted with an antisense oligonucleotide.
 
@@ -34,8 +34,8 @@ have clinical uses. This paper asks whether the messenger RNA itself carries a s
 distinct enough to be targeted, and characterises a candidate in the 5′ UTR with structure
 prediction and SHAPE probing.
 
-Predicting a druggable RNA structure from sequence
-==================================================
+Predicting a candidate druggable RNA structure from sequence
+============================================================
 
 The region was picked out computationally. RNAFragFinder was used to find
 base pairs that are reported consistently across prediction algorithms and stay stable across
@@ -153,10 +153,11 @@ functional region, and a case for treating it as a target, rather than a validat
    :alt: Model of ZRANB2 bound to the three way junction in the IL-2 5′ UTR, with an antisense oligonucleotide directed against the same region
    :figclass: m-figure m-flat
 
-   The authors' model of ZRANB2 bound to the three way junction in the IL-2 5′ UTR. In
-   separate experiments, an antisense oligonucleotide directed against the region reduced
-   IL-2 secretion from activated Jurkat cells. The displacement of ZRANB2 that the schematic
-   draws was not itself tested. Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
+   The authors' model. ZRANB2 binds the three way junction in the IL-2 5′ UTR (top), and an
+   antisense oligonucleotide directed against the region lowers IL-2 output (bottom), with
+   ZRANB2 drawn as still bound rather than displaced. The figure labels both outcomes as
+   protein synthesis, while the experiment behind them measured IL-2 secreted by activated
+   Jurkat cells. Nowacka et al., *iScience* 30(1):118564 (2027), CC BY 4.0.
 
 Designing an antisense oligonucleotide against a structured target runs into the same
 question this paper does, which is whether the site is open in the folded transcript at all.
