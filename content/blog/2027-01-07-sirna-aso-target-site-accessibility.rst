@@ -147,7 +147,7 @@ Save the Python code at the end of this post as `scan.py` before running these c
 
 The opening column is the target contribution. The total also includes the guide opening contribution printed by RNAup, with rounding in the displayed values. For 424–442 it is 0.07 kcal/mol, and for 399–417 it is about 1.73. The latter site ranks sixtieth by full-site accessibility and second by total energy in this panel. Its 63.2 per cent GC would exclude it under the sequence filter above.
 
-For 537–555 the full-transcript accessibility rank is 12. It is fourth by accessibility and eleventh by total energy in the panel. Its low GC limits the predicted duplex gain. Even 493–511, the least accessible site, gives an RNAup total of −27.16 kcal/mol with the specified guide. A favourable total alone does not establish that the site can be reached on the timescale of an experiment.
+For 537–555 the full-transcript accessibility rank is 12. It is fourth by accessibility and eleventh by total energy in the panel. Its low GC limits the predicted duplex gain. Even 493–511, which ranks 597th of 598 by accessibility, gives an RNAup total of −27.16 kcal/mol with the specified guide. A favourable total alone does not establish that the site can be reached on the timescale of an experiment.
 
 Gapmer ASO design changes the length and the duplex model
 ---------------------------------------------------------
