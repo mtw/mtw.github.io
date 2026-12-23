@@ -59,3 +59,20 @@ def test_an_unknown_licence_label_is_printed_but_not_linked():
 def test_a_post_without_a_licence_claims_none():
     out, _ = quote_abstract(FRAME, doi="10.1000/abc", title="On X and Y")
     assert "Reproduced under" not in out
+
+
+def test_a_frame_nested_under_a_section_heading_is_still_quoted():
+    """A post whose body carries section headings renders the frame as <h3>.
+
+    It is the same frame and becomes the same quotation, whose heading stays <h2>."""
+    nested = FRAME.replace("<h2>Abstract</h2>", "<h3>Abstract</h3>")
+    out, abstract = quote_abstract(nested, doi="10.1000/abc", title="On X and Y")
+    assert '<section class="paper-abstract"><h2>Abstract of the paper</h2>' in out
+    assert '<blockquote cite="https://doi.org/10.1000/abc">' in out
+    assert abstract == "We show that X binds Y."
+
+
+def test_mismatched_heading_levels_are_left_alone():
+    """Only a well formed frame is rewritten, so a stray <h2>…</h3> is not matched."""
+    out, abstract = quote_abstract(FRAME.replace("</h2>", "</h3>"), doi="10.1000/abc")
+    assert "paper-abstract" not in out and abstract is None

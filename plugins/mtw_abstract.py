@@ -18,7 +18,12 @@ import re
 
 from pelican import signals
 
-FRAME_RE = re.compile(r'<aside class="m-frame">\s*<h2>Abstract</h2>\s*(?P<body>.*?)</aside>', re.S)
+# The heading level depends on how deeply the frame sits in the document: a post whose body
+# carries section headings renders it as <h3>, one without them as <h2>. Either is the same
+# frame, and the quotation it becomes always uses <h2>.
+FRAME_RE = re.compile(r'<aside class="m-frame">\s*<h(?P<level>[23])>Abstract</h(?P=level)>'
+                      r'\s*(?P<body>.*?)</aside>', re.S)
+HEADING_RE = re.compile(r'<h([23])>Abstract</h\1>')
 TAG_RE = re.compile(r"<[^>]+>")
 # ":paper_license: CC BY 4.0" names the licence of the paper; the deed is linked where the
 # label is one of the Creative Commons licences, and printed as given where it is not.
@@ -57,7 +62,7 @@ def _footer(doi, title, journal, year, license_label=None):
 
 def quote_abstract(text, doi=None, title=None, journal=None, year=None, license_label=None):
     """Return ``text`` with the abstract frame rewritten as an attributed quotation."""
-    if "<h2>Abstract</h2>" not in text:
+    if not HEADING_RE.search(text):
         return text, None
     abstract = {"plain": None}
 

@@ -56,7 +56,7 @@ Peer-reviewed journal / conference articles and book chapters
 
     .. container::  m-col-t-8
 
-      | 57. :strong:`Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders`
+      | 57. :link-flat-strong:`Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders <{filename}/blog/2026-12-23-druggable-structure-il2-5utr.rst>`
       | Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, :ul:`Michael T. Wolfinger`, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
       | *iScience* 30(1):118564 (2027)
       | :doi:`doi:10.1016/j.isci.2026.118564 <https://doi.org/10.1016/j.isci.2026.118564>` | :link-flat:`PDF <{static}/files/papers/Nowacka-2027.pdf>` | :label-flat-info:`Journal article`
@@ -66,7 +66,7 @@ Peer-reviewed journal / conference articles and book chapters
       .. figure:: {static}/files/papers/preview/Preview__Nowacka-2027.001small.webp
           :alt: Graphical abstract of the 2027 IL-2 5' UTR paper
           :figclass: m-figure m-flat
-          :target: {static}/files/papers/Nowacka-2027.pdf
+          :target: {filename}/blog/2026-12-23-druggable-structure-il2-5utr.rst
 
 
 .. _year2026:
