@@ -155,9 +155,4 @@ Take the complete transcript and record its accession and version. Compute the u
 
 For survivors, inspect the RNAup interaction coordinates and energy components. Carry two or three sites from different regions into synthesis where the project allows it. The ranking is a hypothesis about which sites to test. Record the transcript and folding settings alongside the experimental results.
 
-.. container:: m-col-t-10 m-center-t m-col-s-10 m-center-s m-col-m-6 m-right-m
-
-   .. frame:: Accessibility assessment
-
-      For a commissioned assessment of binding site accessibility in gapmer, ASO or siRNA design, RNA Forecast describes the scope of its
-      `target site accessibility assessment <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=aso-accessibility&utm_content=sirna-aso-target-sites>`__.
+The same analysis is also done as commissioned work, and what it covers for gapmer, ASO and siRNA design is set out in the `target site accessibility assessment <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=aso-accessibility&utm_content=sirna-aso-target-sites>`__ at RNA Forecast.
