@@ -49,8 +49,8 @@ There are 598 possible sites. The three highest probabilities and the two lowest
                         34-52  CDS    p = 0.1150   GC 57.9 %
                       583-601  3' UTR p = 0.0911   GC 36.8 %
 
-   least accessible   493-511  3' UTR p = 1.0e-09  GC 57.9 %
-                      494-512  3' UTR p = 1.0e-09  GC 57.9 %
+   least accessible   494-512  3' UTR p = 1.0e-09  GC 57.9 %
+                      493-511  3' UTR p = 1.0e-09  GC 57.9 %
 
 The ratio of the highest to the lowest probability is about 1.2 × 10\ :sup:`8`. The two smallest values round to the same number in the table. The distribution is more useful for choosing a shortlist.
 
@@ -63,7 +63,7 @@ The ratio of the highest to the lowest probability is about 1.2 × 10\ :sup:`8`.
 
 Half the sites have a predicted probability of being closed of approximately 0.99996 or higher. The 3′ UTR contains the third most accessible site and the two least accessible sites. The location of the approved siRNA in that UTR does not make the entire UTR accessible.
 
-The approved siRNA's own site makes the point. Its sequence occurs once in the transcript, at nucleotides 518 to 536, where this calculation gives a probability of 0.00010 and rank 268 of 598. The gapmer site of inotersen and eplontersen, at nucleotides 508 to 527 of the same record, reaches 0.0014 and rank 95 of the 597 possible 20-mers. Accessibility ranks candidate sites. It does not predict efficacy, since the patisiran site sits in the middle of this ranking while the gapmer site falls within the most accessible sixth. The patisiran site was selected for sequence conservation across TTR variants rather than for openness, which is what its label describes, so the two criteria are not in competition here.
+The approved siRNA's own site makes the point. Its sequence occurs once in the transcript, at nucleotides 518 to 536, where this calculation gives a probability of 0.00010 and rank 268 of 598. The gapmer site of inotersen and eplontersen, at nucleotides 508 to 527 of the same record, reaches 0.0014 and rank 95 of the 597 possible 20-mers. Accessibility ranks candidate sites. It does not predict efficacy, since the patisiran site sits in the middle of this ranking while the gapmer site falls within the most accessible sixth. The patisiran site is a sequence conserved across TTR variants, which is what its label describes.
 
 The ranking depends on the two locality settings. The same sites recomputed with a span of 150 nt and a window of 300 nt, which is what the RNAplfold tutorial uses, and with the span of 100 nt that Lange et al. report for accessibility, give a different order.
 
@@ -89,9 +89,9 @@ The filter keeps 45 of 598 sites. Here is where they fall when all sites are ran
    filtered sites in the less accessible half             15 of 45
    top-20 accessible sites that survive the filter        2 of 20
 
-Across the 598 sites the correlation between GC content and log10 accessibility is −0.42. Six of the twenty sites with the lowest GC content reach the most accessible fifth. GC content alone explains under a fifth of the variation in log accessibility in this example. The filter and the accessibility calculation answer different questions.
+Across the 598 sites the correlation between GC content and log10 accessibility is −0.42. Six of the twenty sites with the lowest GC content rank among the 119 most accessible, i.e. the most accessible fifth. GC content alone explains under a fifth of the variation in log accessibility in this example. The filter and the accessibility calculation answer different questions.
 
-The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>`__ (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model. Sfold, described in `Ding et al. <https://doi.org/10.1093/nar/gkh449>`__ (2004), combines target accessibility with duplex thermodynamics and empirical rules in its Sirna and Soligo modules, so accessibility is not absent from the published tools. The point here concerns sequence-first filters and any tool that reports no accessibility estimate for the site.
+The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>`__ (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model. Sfold, described in `Ding et al. <https://doi.org/10.1093/nar/gkh449>`__ (2004), combines target accessibility with duplex thermodynamics and empirical rules in its siRNA module, and carries a separate module for antisense oligonucleotides, so accessibility is not absent from the published tools. The point here concerns sequence-first filters and any tool that reports no accessibility estimate for the site.
 
 Why folding the CDS alone changes ASO target accessibility
 ----------------------------------------------------------
@@ -112,14 +112,14 @@ The six sites shown appear about four to seven times more open in the isolated C
 
 Use the complete annotated transcript where possible. If only a fragment is available, report its boundaries and avoid interpreting the first and last windows as though the missing sequence were present. An annotated transcript end is a biological boundary for that isoform. An arbitrary cut in a CDS is not.
 
-The reference transcript also carries no poly(A) tail, so its 3′ end is not the end an oligonucleotide meets in a cell. Appending 150 adenosines lowers the probability for 583–601 from 0.0911 to 0.0334 and moves 537–555 from rank 12 to rank 36, while 34–52 in the CDS is unchanged at 0.1150. The direction is not uniform, since the site at 518–536 rises from 0.00010 to 0.0054.
+The reference transcript also carries no poly(A) tail, so its 3′ end is not the end an oligonucleotide meets in a cell. Appending 150 adenosines lowers the probability for 583–601 from 0.0911 to 0.0334 and moves 537–555 from rank 12 to rank 36 among the same 598 sites, while 34–52 in the CDS is unchanged at 0.1150. The direction is not uniform, since the site at 518–536 rises from 0.00010 to 0.0054.
 
 RNAup adds the cost of binding an oligonucleotide
 -------------------------------------------------
 
 Opening a site costs free energy. Duplex formation can compensate for that cost. RNAup estimates the interaction using the approach of `Mückstein et al. <https://doi.org/10.1093/bioinformatics/btl024>`__ (2006). With `-b` it includes the opening contributions of both RNAs. The default RNA parameters describe RNA:RNA interactions, so the gapmer caveat below matters when interpreting the totals.
 
-The panel below is twelve 19-mer sites with their reverse complements as guides, run through RNAup with `-b -o --interaction_first -w 25`. The sites are a comparison panel, including candidates that fail the sequence filter, rather than an exhaustive set of sites above the accessibility threshold. RNAup can report a shorter optimal interaction within a proposed site, so the coordinates name the designed 19-mers while the energies are those of the predicted interactions. Energies are in kcal/mol.
+The panel below is twelve 19-mer sites with their reverse complements as guides, run through RNAup with `-b -o --interaction_first -w 25`, where `-w` caps the length of the interaction region. The sites are a comparison panel, including candidates that fail the sequence filter, rather than an exhaustive set of sites above the accessibility threshold. RNAup can report a shorter optimal interaction within a proposed site, so the coordinates name the designed 19-mers while the energies are those of the predicted interactions. Energies are in kcal/mol.
 
 .. code-block:: text
 
@@ -141,6 +141,8 @@ The opening column is the target contribution. The total also includes the guide
 
 For 537–555 the full-transcript accessibility rank is 12. It is fourth by accessibility and eleventh by total energy in the panel. Its low GC limits the predicted duplex gain. Even 493–511, which ranks 597th of 598 by accessibility, gives an RNAup total of −27.16 kcal/mol with the specified guide. A favourable total alone does not establish that the site can be reached on the timescale of an experiment.
 
+The two approved target sites are absent from the panel. A scan of all 598 sites with the same options puts the patisiran site at −22.73 kcal/mol and rank 463 by total, and gives the gapmer site −24.07 kcal/mol. The site at 493–511 reaches rank 181 by that total while ranking 597th by accessibility, which is the divergence this section is about.
+
 Gapmer ASO design changes the length and the duplex model
 ---------------------------------------------------------
 
@@ -153,6 +155,8 @@ A gapmer recruits RNase H to a DNA:RNA heteroduplex. Gapmers commonly span 16–
    length 20   best site p = 0.0900    25 sites with p >= 0.01
 
 For a gapmer, the contiguous DNA gap matters to RNase H recruitment. A whole-oligo opening probability is a stringent screen. One can also examine the gap length at its actual position within the proposed heteroduplex. Accessibility of the gap alone leaves the cost of opening the wings unresolved.
+
+Scoring the gap instead of the whole oligonucleotide changes the shortlist. For 20-mers with a central gap of 10 nt, the probability that the gap alone is open has a median of 0.0047 against 2.3e-05 for the whole oligonucleotide, and the twenty best sites by the two criteria share one member. The site of inotersen and eplontersen is consistent on both, at rank 95 by the whole 20-mer and rank 93 by its central 10 nt. Which criterion to rank on depends on whether the wings are expected to invade the surrounding structure or to find it already open, and neither number includes the cost of opening them.
 
 The target opening term is a property of the RNA model. The RNA:RNA hybridisation term in this run approximates a DNA:RNA duplex poorly, and modified wings introduce further differences. The standard parameter set used here does not describe the chemistry of a particular LNA or other modified gapmer. Use the totals as a model-dependent comparison and avoid treating them as measured affinities.
 
