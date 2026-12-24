@@ -253,7 +253,7 @@ def test_analytics_are_consent_gated(output_dir):
 # minified script, so any edit to it, or to the minifier, invalidates the policy. Keep this
 # value and the Cloudflare rule in step: when this test fails because the script changed on
 # purpose, paste the printed hash into the rule, then update the constant.
-CSP_SCRIPT_HASH = "sha256-4zQUUNFOcs1SmXL69cAfl9S7yX9wujo+6FjMfhOUxOg="
+CSP_SCRIPT_HASH = "sha256-WFgWuZN3NhuN5SgQg++cPSocFgLUlVOncdI2VcnGW/M="
 
 
 def _inline_script(html_text: str) -> str:
@@ -289,6 +289,23 @@ def test_reading_depth_is_reported_only_after_consent(output_dir):
     )
     home = (output_dir / "index.html").read_text(encoding="utf-8")
     assert "scroll_" in home and "addEventListener(`scroll`" in home.replace('"', "`")
+
+
+def test_section_depth_is_reported_only_after_consent(output_dir):
+    """Section events carry the heading ordinal and run only for consenting visitors.
+
+    The ordinal is comparable between articles only while the selector counts the
+    article's own sections: the feedback aside and an injected paper abstract must stay
+    out, or every later heading on those pages would report under the wrong number."""
+    template = (REPO_ROOT / "pelican-theme" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert "function sections()" in template, "the section-depth tracker is gone"
+    assert "'section_'+(n<10?'0'+n:n)" in template, "section events no longer carry the ordinal"
+    assert ".article-body section:not(.paper-abstract)>h2" in template, \
+        "the selector no longer counts the article's own sections only"
+    assert template.index("sections();") > template.index("function load()"), \
+        "sections() must be called from load(), i.e. only after the visitor accepted"
+    home = (output_dir / "index.html").read_text(encoding="utf-8")
+    assert "section_" in home and "IntersectionObserver" in home
 
 
 def test_global_privacy_control_outranks_a_stored_acceptance(output_dir):
@@ -402,7 +419,9 @@ def test_quoted_abstract_is_attributed_to_the_paper(output_dir):
     checked = 0
     for post in sorted((output_dir / "blog").glob("20*/*/index.html")):
         page = post.read_text(encoding="utf-8")
-        if "paper-abstract" not in page:
+        # not a plain substring test: the consent script names the class too, in the
+        # selector that keeps the quoted abstract out of the section-depth ordinals
+        if not re.search(r'<section class="?paper-abstract"?>', page):
             continue
         checked += 1
         block = re.search(r'<section class="?paper-abstract"?>\s*<h2>Abstract of the paper</h2>'
@@ -429,7 +448,7 @@ def test_quoted_abstract_is_attributed_to_the_paper(output_dir):
 # its exact bytes. If the script or the minifier changes, the hash changes, and with an
 # enforcing policy the consent banner would stop working on the live site. This pins the
 # hash so the change is noticed here first.
-CONSENT_SCRIPT_SHA256 = "sha256-4zQUUNFOcs1SmXL69cAfl9S7yX9wujo+6FjMfhOUxOg="
+CONSENT_SCRIPT_SHA256 = "sha256-WFgWuZN3NhuN5SgQg++cPSocFgLUlVOncdI2VcnGW/M="
 INLINE_SCRIPT_RE = re.compile(r"<script(?P<attrs>[^>]*)>(?P<body>.*?)</script>", re.S)
 
 

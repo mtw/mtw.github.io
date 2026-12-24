@@ -49,6 +49,10 @@ tells where the compromise sits. A higher gamma rewards predicted pairs and prod
 a structure closer to the MFE.  A lower gamma rewards leaving positions unpaired and
 moves it towards the centroid.
 
+Which of the three belongs in a particular figure, for a particular molecule, is one of the
+questions an RNA structure review answers: `rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=mfe-centroid-mea-early>`__.
+
+
 Why they disagree
 -----------------
 

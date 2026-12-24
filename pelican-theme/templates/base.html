@@ -90,6 +90,34 @@
       window.addEventListener('scroll',onScroll,{passive:true});
       check();
     }
+    {#- Section depth: which headings of an article a reader actually reaches. The quarter
+        marks above measure page height, so the same share means a different amount of text
+        on a short post and on a long one, and they cannot say where a reader stopped. A
+        heading counts as reached once it has risen into the top 40% of the viewport, so
+        passing it on the way to the bottom does not count it. The ordinal sits in the event
+        name because a custom parameter would have to be registered as a dimension before it
+        could be reported; the heading text rides along for the GA4 interface. -#}
+    function sections(){
+      if(!window.IntersectionObserver)return;
+      {#- Only the headings docutils wrapped in a section, i.e. the article's own. The
+          feedback block at the foot is an aside, and a quoted paper abstract is a section
+          this theme injects; either would take an ordinal that the article's own sections
+          do not have, which is what makes the ordinals comparable between articles. -#}
+      var hs=document.querySelectorAll('.article-body section:not(.paper-abstract)>h2');
+      if(hs.length<2)return;                 // one heading is a page layout, not a structure
+      var left=hs.length>20?20:hs.length;
+      var io=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){
+          var e=es[i]; if(!e.isIntersecting)continue;
+          io.unobserve(e.target);
+          var n=+e.target.getAttribute('data-sec');
+          if(n>20)continue;                  // 20 event names is enough for any article here
+          gtag('event','section_'+(n<10?'0'+n:n),{heading:(e.target.textContent||'').slice(0,90)});
+          if(--left<=0)io.disconnect();
+        }
+      },{rootMargin:'0px 0px -60% 0px',threshold:0});
+      for(var k=0;k<hs.length;k++){hs[k].setAttribute('data-sec',k+1); io.observe(hs[k]);}
+    }
     {#- load() runs only with consent, so it lifts the opt-out that off() sets on a page
         shown before any answer. Without this a first visit that accepts loads gtag with
         ga-disable still true and records nothing, which lost the first page view of every
@@ -101,7 +129,7 @@
       window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
       gtag('js',new Date()); gtag('config',ID);
       var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
-      depth();
+      depth(); sections();
     }
     window.mtwConsent={
       accept:function(){write(true); banner().hidden=true; load();},

@@ -106,6 +106,11 @@ RNApuzzler (Wiegreffe et al. 2018), which produces the drawing below with
           The structure drawing ``tRNA-Phe_ss.ps`` written by ``RNAfold -t 4``, converted
           to PNG.
 
+If the structure in question belongs to a real project rather than to a tRNA, having this
+reading done for one molecule, against a defined question, is offered as an RNA structure
+review at `rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=rnafold-tutorial-early>`__.
+
+
 The energy of a given structure
 -------------------------------
 

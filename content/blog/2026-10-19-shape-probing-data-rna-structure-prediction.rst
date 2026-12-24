@@ -153,6 +153,10 @@ energy model. I would leave the defaults alone unless you have calibrated your o
 experiment. They were fitted for normalized reactivities on a 0–2 scale, so data on a
 different scale should be rescaled rather than compensated with m.
 
+Where a project has probing data and a decision hanging on them, the same reading of one
+dataset is offered as an RNA structure review at `rnaforecast.com/structure-review <https://rnaforecast.com/structure-review/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=structure-review&utm_content=shape-probing-early>`__.
+
+
 Method Z (Zarringhalam): penalize deviations from the data
 ----------------------------------------------------------
 

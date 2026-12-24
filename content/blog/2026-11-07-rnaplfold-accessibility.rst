@@ -103,6 +103,11 @@ unpaired with probability 0.98, and the three nucleotides ending at position 3 a
 together with 0.93, which is not a statement about the 5' end of a flavivirus genome but
 about the fact that nothing lies upstream of it in the file.
 
+For a candidate list rather than a single site, the same calculation, reported site by site
+against every other site of the same length, is offered as a commissioned assessment at
+`rnaforecast.com/target-site-accessibility <https://rnaforecast.com/target-site-accessibility/?utm_source=michaelwolfinger.com&utm_medium=referral&utm_campaign=accessibility&utm_content=rnaplfold-tutorial-early>`__.
+
+
 The border effect, and why context is not optional
 --------------------------------------------------
 
