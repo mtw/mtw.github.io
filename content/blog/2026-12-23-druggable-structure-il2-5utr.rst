@@ -2,7 +2,7 @@ Finding a candidate druggable structure in the IL-2 5′ UTR
 ##########################################################
 
 :date: 2026-12-23
-:tags: RNA structure prediction; antisense oligonucleotide; RNA-protein interaction; ViennaRNA
+:tags: RNA structure prediction; SHAPE; antisense oligonucleotide; RNA-protein interaction; ViennaRNA
 :category: publications
 :doi: 10.1016/j.isci.2026.118564
 :paper_title: Identification of a region within the 5′ UTR of interleukin-2 mRNA offers a promising strategy for drug development for autoimmune disorders
@@ -12,8 +12,8 @@ Finding a candidate druggable structure in the IL-2 5′ UTR
 :paper_authors: Martyna Nowacka, Julita Nowicka, Joanna Grochowska, Magdalena Kulma, Agnieszka Belczyk-Ciesielska, Katarzyna M. Gluchowska, Krzysztofa Odrzywol, Agnieszka Zagozdzon, Tomasz K. Wirecki, Chandran Nithin, Bartlomiej Surpeta, Xiaobing Zhang, Jiannan Zhao, Wojciech Czestkowski, Sylwia Olejniczak, Lukasz Joachimiak, Bartlomiej Hofman, Joanna Sztuba-Solinska, Katarzyna Drzewicka, Angelika Muchowicz, Michael T. Wolfinger, Roman Blaszczyk, Irina Tuszynska, Janusz M. Bujnicki, Zbigniew Zaslona
 :slug: druggable-structure-il2-5utr
 :summary: A three way junction in the 5′ untranslated region of interleukin-2 mRNA, identified computationally and then probed by SHAPE in vitro and in activated T cells. It binds ZRANB2 in vitro, carries a cryptic splice site, and an antisense oligonucleotide against it lowers IL-2 secretion by 30 to 40 per cent.
-:title: RNA structure and antisense targeting of the IL-2 5′ UTR
-:description: RNA structure prediction and SHAPE probing identify a three way junction in the IL-2 5′ UTR, targeted with an antisense oligonucleotide.
+:title: IL-2 mRNA structure and antisense targeting of the 5′ UTR
+:description: RNA structure prediction and SHAPE-MaP probing of IL-2 mRNA identify a three way junction in the 5′ UTR, targeted with an antisense oligonucleotide.
 
 .. role:: link-flat-strong(link)
   :class: m-flat m-text m-strong
@@ -28,22 +28,22 @@ Finding a candidate druggable structure in the IL-2 5′ UTR
   :class: doi
 
 Interleukin-2 has been worked on for fifty years, which makes it an unlikely place to find
-something new. It sits at the centre of the balance between regulatory and effector T cells,
-and both raising and lowering it have clinical uses. The question this paper asks is whether
-the messenger RNA itself carries a structure distinct enough to be worth targeting, and it
-turned out that it does.
+something new. IL-2 regulates the balance between immune activation and suppression. High-dose
+IL-2 has been used in cancer treatment, while antibodies against its receptor have been used
+to prevent transplant rejection. The question this paper asks is whether the IL-2 mRNA itself
+carries a structure distinct enough to be worth targeting, and it turned out that it does.
 
-The computational selection
-===========================
+Predicting the secondary structure of the IL-2 5′ UTR
+=====================================================
 
-The region was picked out before any experiment. RNAFragFinder looks for base pairs that are
-reported consistently across prediction algorithms and stay stable across overlapping sliding
-windows, and the candidates are then filtered on stability and consensus. Out of everything
-detected in the IL-2 transcript exactly one fragment scored above 0.5 (its score was 0.75),
-i.e. it was predicted to fold the same way regardless of the sequence around it and showed
-little tendency to adopt alternative conformations. The selection also took account of a
-length not exceeding 150 nucleotides and of architectural features that might accommodate a
-ligand, such as multi-helix junctions and internal loops.
+The computational analysis identified a candidate region in the IL-2 5′ UTR. RNAFragFinder
+looks for base pairs that are reported consistently across prediction algorithms and stay
+stable across overlapping sliding windows, and the candidates are then filtered on stability
+and consensus. Out of everything detected in the IL-2 transcript exactly one fragment scored
+above 0.5 (its score was 0.75), i.e. it was predicted to fold the same way regardless of the
+sequence around it and showed little tendency to adopt alternative conformations. The
+selection also took account of a length not exceeding 150 nucleotides and of architectural
+features that might accommodate a ligand, such as multi-helix junctions and internal loops.
 
 RNAfold put most nucleotides in that region at low Shannon entropy, i.e. their pairing state
 is well defined across the predicted ensemble rather than ambiguous, and RNALfold gave it a
@@ -67,17 +67,17 @@ built with Infernal found no structurally similar motif in the human transcripto
 search says how selectively a molecule would bind the region in a cell, since a ligand could
 recognise a smaller motif or a conformation these searches do not represent.
 
-SHAPE probing
-=============
+SHAPE-MaP probing in vitro and in Jurkat cells
+==============================================
 
-SHAPE mutational profiling was run on the 1,029 nucleotide transcript in vitro and, in Jurkat
-cells, on nucleotides 1 to 714, which is as far as the transcript could be amplified. Cells
-were probed four hours after activation, i.e. within the window in which IL-2 mRNA peaks.
-Candidate regions were picked by the combination of low reactivity and low Shannon entropy,
-and one of them corresponded to the computationally predicted region, spanning nucleotides
-103 to 195. The secondary structure drawn for the full transcript was itself modelled using
-the in vitro SHAPE data as constraints, so this is an agreement between prediction and
-probing rather than an independent test of every predicted base pair.
+SHAPE mutational profiling (SHAPE-MaP) was run on the 1,029 nucleotide transcript in vitro
+and, in Jurkat cells, on nucleotides 1 to 714, which is as far as the transcript could be
+amplified. Cells were probed four hours after activation, i.e. within the window in which
+IL-2 mRNA peaks. Candidate regions were picked by the combination of low reactivity and low
+Shannon entropy, and one of them corresponded to the computationally predicted region,
+spanning nucleotides 103 to 195. The secondary structure drawn for the full transcript was
+itself modelled using the in vitro SHAPE data as constraints, so this is an agreement between
+prediction and probing rather than an independent test of every predicted base pair.
 
 An extended construct spanning nucleotides 62 to 223 was then probed on its own, and its
 reactivities correlated at 0.85 with the corresponding region in the full transcript, the
@@ -88,8 +88,8 @@ of the 28 base pairs of the SHAPE-derived structure. That resolution does not al
 interpretation, and the model is one of several conformations consistent with the density,
 which the paper says plainly.
 
-What the junction does
-======================
+Antisense targeting, ZRANB2 binding and a cryptic splice site
+=============================================================
 
 Three results speak to the function of the junction, and this is where it becomes
 interesting.
@@ -118,22 +118,23 @@ predominant product of that splicing removes the junction itself along with the 
 and the signal peptide coding sequence, so the event does rather more than trim the
 untranslated region.
 
-The small molecule screen
-=========================
+Screening for RNA-targeting small molecules
+===========================================
 
-The part a reader planning similar work should not skip is the screen. The 3WJ was screened
-against a DNA-encoded library and twenty compounds were selected for off-DNA resynthesis. One
-of them, OAT-6553, lowered IL-2 mRNA and protein in primary human T cells and in Jurkat
-cells. Binding of that compound to the 3WJ could not be reliably demonstrated, however, by
-surface plasmon resonance, microscale thermophoresis or isothermal titration calorimetry, so
-the cellular activity is not tied to the RNA target. The authors note how hard it remains to
-build reliable biophysical assays for small molecule binding to structured RNA.
+The part a reader planning similar work in RNA-targeted drug discovery should not skip is the
+screen. The 3WJ was screened against a DNA-encoded library and twenty compounds were selected
+for off-DNA resynthesis. One of them, OAT-6553, lowered IL-2 mRNA and protein in primary
+human T cells and in Jurkat cells. Binding of that compound to the 3WJ could not be reliably
+demonstrated, however, by surface plasmon resonance, microscale thermophoresis or isothermal
+titration calorimetry, so the cellular activity is not tied to the RNA target. The authors
+note how hard it remains to build reliable biophysical assays for small molecule binding to
+structured RNA.
 
 What the work establishes
 =========================
 
-The useful part is how far the computational selection got. A region picked on thermodynamic
-and comparative grounds landed on a stretch of low SHAPE reactivity and low Shannon entropy,
+The useful part is how far the computational selection got. A region identified by
+computational analysis landed on a stretch of low SHAPE reactivity and low Shannon entropy,
 kept a similar reactivity profile when probed outside its context, and turned out to bind a
 protein and to carry a cryptic splice site. The paper does not document whether the pairing
 pattern was fixed before the probing, so the agreement is worth reporting as agreement rather
@@ -160,6 +161,8 @@ question this paper does, which is whether the site is open in the folded transc
 How that accessibility is computed before an oligonucleotide is ordered, and why a predicted
 structure has to be checked rather than trusted, is the subject of
 :link-flat:`RNAplfold and target site accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
+A worked example on human TTR mRNA is in
+:link-flat:`siRNA and ASO target site accessibility <{filename}/blog/2026-12-23-sirna-aso-target-site-accessibility.rst>`.
 How SHAPE reactivities are folded into a prediction as constraints, which is what produced
 the secondary structure in this paper, is covered in
 :link-flat:`Using SHAPE probing data in RNA structure prediction <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>`.

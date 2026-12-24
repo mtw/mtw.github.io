@@ -331,6 +331,9 @@ profile, with somewhat lower signal to noise than a clean in vitro experiment. T
 pseudo energy parameters of the D method, which were fitted on RT-stop data, are used
 unchanged by most groups.
 
+A published case with SHAPE-MaP data in vitro and in Jurkat cells is described in
+:link-flat:`IL-2 mRNA structure and antisense targeting of the 5′ UTR <{filename}/blog/2026-12-23-druggable-structure-il2-5utr.rst>`.
+
 Practical notes
 ---------------
 

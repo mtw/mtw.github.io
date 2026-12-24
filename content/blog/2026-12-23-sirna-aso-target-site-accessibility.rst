@@ -146,7 +146,7 @@ What the accessibility calculation leaves open
 
 The model uses equilibrium thermodynamics at 37 °C. Cellular transcripts fold during transcription and interact with proteins absent from this calculation. Alternative ends and splice forms change the input sequence. Local folding also excludes pairs beyond the chosen span.
 
-Where a decision rests on one site, examine sensitivity to the window and span and, where available, use probing data as constraints. The :link-flat:`SHAPE tutorial <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` describes the use of reactivities in folding. Compare constrained and unconstrained estimates at the site. Delivery, backbone chemistry and off-target activity still require separate assessment.
+Where a decision rests on one site, examine sensitivity to the window and span and, where available, use probing data as constraints. The :link-flat:`SHAPE tutorial <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` describes the use of reactivities in folding. Compare constrained and unconstrained estimates at the site. An antisense oligonucleotide directed at a structured site that was probed with SHAPE-MaP is described in :link-flat:`IL-2 mRNA structure and antisense targeting of the 5′ UTR <{filename}/blog/2026-12-23-druggable-structure-il2-5utr.rst>`. Delivery, backbone chemistry and off-target activity still require separate assessment.
 
 The order of work for a target-site shortlist
 ---------------------------------------------
