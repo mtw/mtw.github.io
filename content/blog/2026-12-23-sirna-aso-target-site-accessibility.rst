@@ -63,7 +63,7 @@ The ratio of the highest to the lowest probability is about 1.2 × 10\ :sup:`8`.
 
 Half the sites have a predicted probability of being closed of approximately 0.99996 or higher. The 3′ UTR contains the third most accessible site and the two least accessible sites. The location of the approved siRNA in that UTR does not make the entire UTR accessible.
 
-The approved siRNA's own site makes the point. Its sequence occurs once in the transcript, at nucleotides 518 to 536, where this calculation gives a probability of 0.00010 and rank 268 of 598. The gapmer site of inotersen and eplontersen, at nucleotides 508 to 527 of the same record, reaches 0.0014 and rank 95 of the 597 possible 20-mers. Accessibility ranks candidate sites. It does not predict efficacy, and two approved drugs against this transcript bind sites that this ranking puts in its middle.
+The approved siRNA's own site makes the point. Its sequence occurs once in the transcript, at nucleotides 518 to 536, where this calculation gives a probability of 0.00010 and rank 268 of 598. The gapmer site of inotersen and eplontersen, at nucleotides 508 to 527 of the same record, reaches 0.0014 and rank 95 of the 597 possible 20-mers. Accessibility ranks candidate sites. It does not predict efficacy, since the patisiran site sits in the middle of this ranking while the gapmer site falls within the most accessible sixth.
 
 The ranking depends on the two locality settings. The same sites recomputed with a span of 150 nt and a window of 300 nt, which is what the RNAplfold tutorial uses, and with the span of 100 nt that Lange et al. report for accessibility, give a different order.
 
@@ -74,7 +74,7 @@ The ranking depends on the two locality settings. The same sites recomputed with
       300   150   424-442, 1-19, 2-20                    20
       150   100   424-442, 35-53, 34-52                 112
 
-Only 424–442 is first in all three calculations. The third ranked site under the settings used here lies 15 nt from the annotated 3′ end, i.e. in the region where Lange et al. report accessibilities biased upwards, hence a site near either end deserves this check before it reaches a shortlist.
+Only 424–442 is first in all three calculations. The third ranked site under the settings used here lies 15 nt from the annotated 3′ end. Lange et al. exempt the real ends of an input sequence from the border correction in LocalFold, so the upward bias they measure at artificial window borders, which reaches about 10 nt, does not apply to it. The missing poly(A) tail does change its estimate, as shown below. A site near either end deserves both checks before it reaches a shortlist.
 
 How siRNA sequence filters change the shortlist
 -----------------------------------------------
@@ -91,7 +91,7 @@ The filter keeps 45 of 598 sites. Here is where they fall when all sites are ran
 
 Across the 598 sites the correlation between GC content and log10 accessibility is −0.42. Six of the twenty sites with the lowest GC content reach the most accessible fifth. GC content alone explains under a fifth of the variation in log accessibility in this example. The filter and the accessibility calculation answer different questions.
 
-The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>`__ (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model.
+The combination was developed in this group in `Tafer et al. <https://doi.org/10.1038/nbt1404>`__ (2008), which examined target site accessibility and siRNA efficacy and incorporated accessibility into RNAxs. The filter here is a transparent illustration of sequence selection. It does not reproduce the complete RNAxs scoring model. Sfold, described in `Ding et al. <https://doi.org/10.1093/nar/gkh449>`__ (2004), combines target accessibility with duplex thermodynamics and empirical rules in its Sirna and Soligo modules, so accessibility is not absent from the published tools. The point here concerns sequence-first filters and any tool that reports no accessibility estimate for the site.
 
 Why folding the CDS alone changes ASO target accessibility
 ----------------------------------------------------------
