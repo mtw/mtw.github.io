@@ -12,13 +12,14 @@ SHAPE and chemical probing data in RNA structure prediction
 :title: SHAPE and chemical probing tutorial: folding with reactivities in RNAfold
 :summary: How SHAPE reactivities go into RNAfold, what the three methods in ViennaRNA do with them, and what probing data change in a prediction and what they do not. Worked example with yeast tRNA-Phe, all commands included.
 :description: How to use SHAPE and chemical probing reactivities in RNAfold: the input format, the Deigan, Zarringhalam and Washietl methods, and what the data change.
+:social_image: {static}/static/og-shape-probing-data-1200x630.png
 
 .. role:: link-flat(link)
   :class: m-flat m-text
 
 .. container:: series-note
 
-   :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · SHAPE and chemical probing data (this post) · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · :link-flat:`ViennaRNA 2.8.0 release note <{filename}/blog/2026-11-12-viennarna-2-8-0.rst>`
+   :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · SHAPE and chemical probing data (this post) · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · :link-flat:`MFE, centroid or MEA <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>` · :link-flat:`siRNA and ASO target sites <{filename}/blog/2026-12-23-sirna-aso-target-site-accessibility.rst>`
 
 Chemical probing experiments such as SHAPE give one reactivity number per nucleotide, and the
 question I get asked most often is how these numbers go into RNAfold, and what

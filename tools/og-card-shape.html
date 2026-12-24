@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700">
+<style>
+ html,body{margin:0;padding:0;background:#fff}
+ .card{width:1200px;height:630px;position:relative;font-family:'IBM Plex Sans',sans-serif;background:#fff}
+ .left{position:absolute;left:62px;top:150px;width:470px}
+ h1{font-size:58px;line-height:1.06;font-weight:700;color:#1d1d1f;margin:0 0 26px;letter-spacing:-.015em}
+ .sub{font-size:25px;line-height:1.38;color:#5b6166}
+ .domain{position:absolute;left:62px;bottom:52px;font-size:21px;color:#6b7176}
+ .right{position:absolute;left:645px;top:124px;width:500px}
+ .ct{font-size:21px;color:#1d1d1f;font-weight:500;margin-bottom:4px}
+ .cs{font-size:16px;color:#7a8085;margin-bottom:34px}
+ .cap{font-size:15px;color:#7a8085;margin-top:22px}
+ .row{margin-bottom:30px}
+ .lbl{font-size:16px;color:#5b6166;margin-bottom:9px}
+ .track{display:flex;align-items:center;gap:14px}
+ .bar{height:30px;border-radius:3px}
+ .b1{background:#c3d0dc}.b2{background:#2f4f6e}
+ .v{font-size:17px;color:#1d1d1f;font-weight:500;min-width:46px}
+ .legend{display:flex;gap:26px;font-size:15px;color:#5b6166;margin-top:4px}
+ .sw{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+</style></head><body><div class="card">
+ <div class="left">
+  <h1>What does SHAPE change?</h1>
+  <div class="sub">Folding yeast tRNA-Phe with measured reactivities as soft constraints in RNAfold</div>
+ </div>
+ <div class="domain">michaelwolfinger.com</div>
+ <div class="right">
+  <div class="ct">The prediction barely moves, the ensemble collapses</div>
+  <div class="cs">RNAfold -p, Deigan method</div>
+  <div class="row"><div class="lbl">Ensemble diversity</div>
+    <div class="track"><div class="bar b1" style="width:380px"></div><div class="v">23.4</div></div>
+    <div class="track" style="margin-top:7px"><div class="bar b2" style="width:14px"></div><div class="v">0.88</div></div>
+  </div>
+  <div class="row"><div class="lbl">Frequency of the MFE structure</div>
+    <div class="track"><div class="bar b1" style="width:46px"></div><div class="v">0.06</div></div>
+    <div class="track" style="margin-top:7px"><div class="bar b2" style="width:380px"></div><div class="v">0.50</div></div>
+  </div>
+  <div class="legend"><span><span class="sw b1"></span>without data</span><span><span class="sw b2"></span>with SHAPE</span></div>
+  <div class="cap">The cloverleaf was already the MFE structure. The data removed the alternatives.</div>
+ </div>
+</div></body></html>

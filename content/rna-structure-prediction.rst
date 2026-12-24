@@ -161,6 +161,17 @@ ViennaRNA installed.
    virus genome, because the question only arises for sequences too long to fold as a
    whole, and the border effect at an artificial sequence end is measured on it.
 
+4. :link-flat-strong:`MFE vs centroid vs MEA: which RNA structure to report <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>`.
+   What the three structures a single RNAfold call returns actually are, where they agree
+   and where they do not, and which of them belongs in a figure. Two numbers in the output
+   say whether the choice matters for a given sequence at all. The example is yeast tRNA-Phe
+   again, so it can be read against the first tutorial.
+5. :link-flat-strong:`Choosing siRNA and ASO target sites from the folded transcript <{filename}/blog/2026-12-23-sirna-aso-target-site-accessibility.rst>`.
+   How a target site is ranked by the probability that it is open in the folded transcript,
+   with RNAplfold and RNAup, and where that ranking disagrees with the sequence filters a
+   design tool applies. The example is human TTR mRNA, the transcript of the approved siRNA
+   and antisense drugs, and the gapmer case is worked through separately.
+
 Before the tutorials
 ====================
 

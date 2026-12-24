@@ -16,6 +16,10 @@ MFE, centroid or MEA: which RNA structure to believe
 .. role:: link-flat(link)
   :class: m-flat m-text
 
+.. container:: series-note
+
+   :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · :link-flat:`SHAPE and chemical probing data <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · MFE, centroid or MEA (this post) · :link-flat:`siRNA and ASO target sites <{filename}/blog/2026-12-23-sirna-aso-target-site-accessibility.rst>`
+
 A call of ``RNAfold -p --MEA`` on one sequence yields three structures that are usually
 similar. In case they are not, e.g. when two structures disagree about a helix a project has
 already been built on, the question arises which of the three to put in a figure.

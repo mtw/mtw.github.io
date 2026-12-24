@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700">
+<style>
+ html,body{margin:0;padding:0;background:#fff}
+ .card{width:1200px;height:630px;position:relative;font-family:'IBM Plex Sans',sans-serif;background:#fff}
+ .left{position:absolute;left:62px;top:150px;width:470px}
+ h1{font-size:58px;line-height:1.06;font-weight:700;color:#1d1d1f;margin:0 0 26px;letter-spacing:-.015em}
+ .sub{font-size:25px;line-height:1.38;color:#5b6166;font-weight:400}
+ .domain{position:absolute;left:62px;bottom:52px;font-size:21px;color:#6b7176}
+ .right{position:absolute;left:645px;top:112px;width:500px}
+ .ct{font-size:21px;color:#1d1d1f;font-weight:500;margin-bottom:4px}
+ .cs{font-size:16px;color:#7a8085;margin-bottom:26px}
+ .cap{font-size:15px;color:#7a8085;margin-top:14px}
+ .bars{display:flex;align-items:flex-end;gap:9px;height:250px}
+ .bin{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+ .bar{width:100%;background:#aebfd0;border-radius:2px 2px 0 0}
+ .bar.hi{background:#2f4f6e}
+ .bar.mark{background:#8aa3bd}
+ .xl{font-size:13px;color:#8b9197;margin-top:8px}
+ .axis{border-top:1px solid #dfe3e7;margin-top:0}
+ .note{position:absolute;font-size:14px;color:#5b6166}
+</style></head><body><div class="card">
+ <div class="left">
+  <h1>How many ASO target sites are open?</h1>
+  <div class="sub">All 598 possible 19-mer sites in human TTR mRNA, and how open each one is predicted to be</div>
+ </div>
+ <div class="domain">michaelwolfinger.com</div>
+ <div class="right">
+  <div class="ct">Probability that a 19-mer target site is open</div>
+  <div class="cs">RNAplfold, window 240 nt, span 120 nt</div>
+  <div class="bars" id="bars"></div>
+  <div class="axis"></div>
+  <div class="cap">Only 32 of 598 sites reach a probability of 0.01</div>
+ </div>
+</div>
+<script>
+ const data=[[-9,14],[-8,33],[-7,86],[-6,105],[-5,95],[-4,119],[-3,114],[-2,30],[-1,2]];
+ const max=119, el=document.getElementById('bars');
+ data.forEach(([e,n])=>{
+   const d=document.createElement('div'); d.className='bin';
+   const b=document.createElement('div'); b.className='bar'+(e>=-2?' hi':'');
+   b.style.height=Math.max(3,Math.round(n/max*230))+'px';
+   const l=document.createElement('div'); l.className='xl'; l.textContent='1e'+e;
+   d.appendChild(b); d.appendChild(l); el.appendChild(d);
+ });
+</script></body></html>

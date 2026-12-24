@@ -11,6 +11,7 @@ Choosing siRNA and ASO target sites from the folded transcript
 :title: siRNA and ASO design: target site accessibility
 :summary: Sequence filters rank siRNA and antisense candidates without measuring whether their target sites are open in the folded transcript. On human TTR mRNA, only two of the twenty most accessible 19-mers pass the sequence filter used here. The example uses RNAplfold and RNAup to separate accessibility from predicted binding energy.
 :description: Rank siRNA and antisense target sites with RNAplfold and RNAup. A worked human TTR mRNA example shows where sequence and accessibility disagree.
+:social_image: {static}/static/og-sirna-aso-target-site-accessibility-1200x630.png
 
 .. role:: link-flat(link)
   :class: m-flat m-text
