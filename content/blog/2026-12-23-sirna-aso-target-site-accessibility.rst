@@ -28,7 +28,7 @@ The commands use ViennaRNA 2.8.0. The Python examples require its `RNA` bindings
 The TTR mRNA used for the calculation
 -------------------------------------
 
-Human transthyretin mRNA, RefSeq NM_000371.4, has 616 nucleotides. The CDS runs from 27 to 470, leaving nt 1–26 and 471–616 in the annotated untranslated regions. Patisiran and vutrisiran are approved siRNA drugs against TTR, and inotersen is an approved antisense oligonucleotide against the same transcript. Patisiran targets a sequence in the 3′ UTR. The calculation below uses the reference sequence, not the chemically modified drug strands.
+Human transthyretin mRNA, RefSeq NM_000371.4, has 616 nucleotides. The CDS runs from 27 to 470, leaving nt 1–26 and 471–616 in the annotated untranslated regions. Patisiran and vutrisiran are approved siRNA drugs against TTR, and eplontersen is an approved antisense oligonucleotide against the same transcript. Inotersen, the first approved gapmer against TTR, lost its US approval in February 2025 and is being discontinued in the EU from March 2027. Patisiran binds a genetically conserved sequence in the 3′ UTR, which is the wording of its label, and the two gapmers share one 20-mer sequence in the same region. The calculation below uses the reference sequence, not the chemically modified drug strands.
 
 
 RNAplfold estimates the probability that a whole target site is open
@@ -36,7 +36,7 @@ RNAplfold estimates the probability that a whole target site is open
 
 :link-flat:`RNAplfold <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` averages local partition function calculations over windows along the sequence. The probability for a 19-mer is the probability that all nineteen positions are unpaired together. Multiplying nineteen single nucleotide probabilities would discard their dependence on the same fold.
 
-Everything below uses RNAplfold with a window of 240 nt and a maximum base pair span of 120 nt, reporting unpaired stretches up to 21 nt, following the local folding approach of `Lange et al. <https://doi.org/10.1093/nar/gks181>`__ (2012). A different span admits different pairs, so the settings belong with any reported probability. How the calculation is run, and how the probability file is read, is the subject of the :link-flat:`RNAplfold tutorial <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
+Everything below uses RNAplfold with a window of 240 nt and a maximum base pair span of 120 nt, reporting unpaired stretches up to 21 nt. The span lies inside the range of 100 to 150 nt within which `Lange et al. <https://doi.org/10.1093/nar/gks181>`__ (2012) found local folding performance to differ little, and the window is set well above the span, since a window equal to the span inflates the probabilities of long range pairs. Their own evaluations use a window of the span plus 50 nt. A different span admits different pairs, so the settings belong with any reported probability. How the calculation is run, and how the probability file is read, is the subject of the :link-flat:`RNAplfold tutorial <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>`.
 
 How far the 19-mer accessibility ranks spread
 ---------------------------------------------
@@ -61,7 +61,20 @@ The ratio of the highest to the lowest probability is about 1.2 × 10\ :sup:`8`.
    p >= 0.001   146 sites  (24.4 %)
    median         3.7e-05
 
-Half the sites have a predicted probability of being closed of approximately 0.99997 or higher. The 3′ UTR contains the third most accessible site and the two least accessible sites. The location of the approved siRNA in that UTR does not make the entire UTR accessible.
+Half the sites have a predicted probability of being closed of approximately 0.99996 or higher. The 3′ UTR contains the third most accessible site and the two least accessible sites. The location of the approved siRNA in that UTR does not make the entire UTR accessible.
+
+The approved siRNA's own site makes the point. Its sequence occurs once in the transcript, at nucleotides 518 to 536, where this calculation gives a probability of 0.00010 and rank 268 of 598. The gapmer site of inotersen and eplontersen, at nucleotides 508 to 527 of the same record, reaches 0.0014 and rank 95 of the 597 possible 20-mers. Accessibility ranks candidate sites. It does not predict efficacy, and two approved drugs against this transcript bind sites that this ranking puts in its middle.
+
+The ranking depends on the two locality settings. The same sites recomputed with a span of 150 nt and a window of 300 nt, which is what the RNAplfold tutorial uses, and with the span of 100 nt that Lange et al. report for accessibility, give a different order.
+
+.. code-block:: text
+
+   window  span   three most accessible     rank of 583-601
+      240   120   424-442, 34-52, 583-601                 3
+      300   150   424-442, 1-19, 2-20                    20
+      150   100   424-442, 35-53, 34-52                 112
+
+Only 424–442 is first in all three calculations. The third ranked site under the settings used here lies 15 nt from the annotated 3′ end, i.e. in the region where Lange et al. report accessibilities biased upwards, hence a site near either end deserves this check before it reaches a shortlist.
 
 How siRNA sequence filters change the shortlist
 -----------------------------------------------
@@ -98,6 +111,8 @@ A project may have the CDS in a file and little else. Folding nt 27–470 on its
 The six sites shown appear about four to seven times more open in the isolated CDS. Only seven of its twenty highest ranked sites are in the top twenty of the full transcript. For the isolated 3′ UTR the overlap is five of twenty. These comparisons use transcript coordinates after mapping the shorter sequences back to the reference.
 
 Use the complete annotated transcript where possible. If only a fragment is available, report its boundaries and avoid interpreting the first and last windows as though the missing sequence were present. An annotated transcript end is a biological boundary for that isoform. An arbitrary cut in a CDS is not.
+
+The reference transcript also carries no poly(A) tail, so its 3′ end is not the end an oligonucleotide meets in a cell. Appending 150 adenosines lowers the probability for 583–601 from 0.0911 to 0.0334 and moves 537–555 from rank 12 to rank 36, while 34–52 in the CDS is unchanged at 0.1150. The direction is not uniform, since the site at 518–536 rises from 0.00010 to 0.0054.
 
 RNAup adds the cost of binding an oligonucleotide
 -------------------------------------------------
