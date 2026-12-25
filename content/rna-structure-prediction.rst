@@ -143,6 +143,12 @@ experimentalists and computational biologists alike. Each works through a comple
 with all commands included, so that the results can be reproduced on any computer with
 ViennaRNA installed.
 
+If ViennaRNA is not installed, start with the
+:link-flat-strong:`RNAfold web server <{filename}/blog/2026-12-29-rnafold-web-server.rst>`,
+which folds a sequence in the browser. It covers the same program as the first tutorial, i.e.
+which of the options change the predicted structure and how to read every line and every plot
+on the result page, with no terminal and nothing to install.
+
 1. :link-flat-strong:`RNAfold tutorial: MFE, pair probabilities and ensemble output <{filename}/blog/2026-10-28-rnafold-in-practice.rst>`.
    What RNAfold writes to the terminal and to its output files, i.e. the minimum free
    energy (MFE) structure, the pair probabilities and the dot plot, the centroid and

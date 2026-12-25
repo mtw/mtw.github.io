@@ -44,6 +44,7 @@ INTENDED_ADDITIONS = {
     "https://michaelwolfinger.com/blog/2026/what-a-wrong-rna-structure-costs/",
     "https://michaelwolfinger.com/blog/2026/sirna-aso-target-site-accessibility/",
     "https://michaelwolfinger.com/blog/2026/druggable-structure-il2-5utr/",
+    "https://michaelwolfinger.com/blog/2026/rnafold-web-server/",
     "https://michaelwolfinger.com/blog/tag/antisense-oligonucleotide.html",
     "https://michaelwolfinger.com/blog/tag/sirna-design.html",
 }

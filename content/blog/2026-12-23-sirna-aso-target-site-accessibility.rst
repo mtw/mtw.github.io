@@ -18,7 +18,7 @@ Choosing siRNA and ASO target sites from the folded transcript
 
 .. container:: series-note
 
-   :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · :link-flat:`SHAPE and chemical probing data <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · :link-flat:`MFE, centroid or MEA <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>` · siRNA and ASO target sites (this post)
+   :link-flat:`ViennaRNA in practice <{filename}/rna-structure-prediction.rst>`, a series of tutorials. :link-flat:`RNAfold tutorial <{filename}/blog/2026-10-28-rnafold-in-practice.rst>` · :link-flat:`SHAPE and chemical probing data <{filename}/blog/2026-10-19-shape-probing-data-rna-structure-prediction.rst>` · :link-flat:`RNAplfold and accessibility <{filename}/blog/2026-11-07-rnaplfold-accessibility.rst>` · :link-flat:`MFE, centroid or MEA <{filename}/blog/2026-12-02-mfe-centroid-mea.rst>` · siRNA and ASO target sites (this post) · :link-flat:`RNAfold web server <{filename}/blog/2026-12-29-rnafold-web-server.rst>`
 
 A ranked list from an siRNA design tool may tell you a good deal about the guide and very little about the folded target. GC content and terminal asymmetry are properties of the duplex sequence. Seed matches help assess potential off-target interactions. None of these measures the probability that the intended site is unpaired in the transcript.
 
